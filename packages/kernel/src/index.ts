@@ -15,3 +15,4 @@ export {
   type WorkspaceRecord,
   type WorkspaceStatus,
 } from './identity.js';
+export * from './command-bus.js';

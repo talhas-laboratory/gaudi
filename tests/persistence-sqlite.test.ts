@@ -58,6 +58,7 @@ describe('SQLite persistence adapter', () => {
       expect(status.applied.map((migration) => migration.version)).toEqual([
         '0001_schema-version-index',
         '0002_identity-scope',
+        '0003_command-receipts',
       ]);
       await expect(runner.verify()).resolves.toMatchObject({ pending: [] });
 

@@ -1,0 +1,25 @@
+{
+  "name": "gaudi",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A tool-embedded semantic control plane for governed software change work.",
+  "type": "module",
+  "packageManager": "pnpm@11.20.0",
+  "engines": {
+    "node": ">=24.0.0 <25.0.0",
+    "pnpm": "11.20.0"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "pnpm --recursive run clean",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "typecheck": "tsc -b --pretty false",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.7",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,16 @@
+packages:
+  - packages/*
+  - packages/adapters/*
+  - apps/*
+
+catalogMode: strict
+
+cleanupUnusedCatalogs: true
+
+linkWorkspacePackages: false
+
+preferWorkspacePackages: false
+
+saveWorkspaceProtocol: rolling
+
+sharedWorkspaceLockfile: true

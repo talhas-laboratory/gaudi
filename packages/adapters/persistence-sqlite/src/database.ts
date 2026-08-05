@@ -80,6 +80,22 @@ export interface DelegationGrantTable {
   revision: number;
 }
 
+export interface ApprovalTable {
+  id: string;
+  tenant_id: string;
+  workspace_id: string;
+  target_type: string;
+  target_id: string;
+  target_revision: number;
+  approver_actor_id: string;
+  decision: string;
+  expires_at: string | null;
+  revoked_at: string | null;
+  evidence_artifact_id: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 /**
  * Tables owned by the persistence adapter itself. Domain tables are added by
  * their owning milestone and are deliberately not hidden in this package.
@@ -93,6 +109,7 @@ export interface SqliteDatabase {
   role_assignments: RoleAssignmentTable;
   command_receipts: CommandReceiptTable;
   delegation_grants: DelegationGrantTable;
+  approvals: ApprovalTable;
 }
 
 export interface SqliteConnectionOptions {

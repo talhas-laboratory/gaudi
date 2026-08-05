@@ -16,10 +16,12 @@
     "format:check": "biome format .",
     "lint": "biome lint .",
     "architecture:check": "node scripts/check-architecture.mjs",
+    "fixture:generate": "node scripts/generate-vertical-slice-manifest.mjs",
+    "fixture:check": "node scripts/verify-vertical-slice-fixture.mjs",
     "test": "pnpm test:contracts && vitest run --config vitest.config.mjs",
     "test:contracts": "pnpm --filter @gaudi/contracts test",
     "typecheck": "tsc -b --pretty false",
-    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm architecture:check && pnpm test"
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm architecture:check && pnpm fixture:check && pnpm test"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.7",

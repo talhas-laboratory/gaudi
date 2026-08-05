@@ -1,0 +1,203 @@
+{
+  "fixtureId": "VERTICAL-SLICE-NOTIFICATION-PREFERENCES",
+  "schemaVersion": 1,
+  "scenario": "A workspace-scoped notification preference change must expose optional controls while preserving mandatory security alerts and invalidating stale delivery cache state.",
+  "fixtureRevision": {
+    "id": "notification-preferences-fixture-v1",
+    "hashAlgorithm": "sha256",
+    "contentHash": "d36983858874b5e349fb1491ac78c1365f0529ae5ee200b6165ef75385cccda6"
+  },
+  "sourceRevision": {
+    "id": "notification-preferences-sources-v1",
+    "hashAlgorithm": "sha256",
+    "contentHash": "3c34d08e82ddd730dd7df9c61a8d1aaa5cac9bb9d9b076e4f5dc15e9b7eba5bb"
+  },
+  "repositoryRevision": {
+    "id": "notification-preferences-repository-v1",
+    "commit": "fixture-repository-0001",
+    "hashAlgorithm": "sha256",
+    "contentHash": "12173330a83b1c62ca5ffe9972448e3a2d296a74e0ba37d7b9119456b45bfe31"
+  },
+  "files": [
+    {
+      "path": "expected/ambiguity.json",
+      "role": "expected-ambiguity",
+      "authority": "fixture-adjudication",
+      "revision": "ambiguity-v1",
+      "epistemicStatus": "validated",
+      "determination": "bounded",
+      "sha256": "95dd8a8794ab809fabf84cb23963aa669eaf9b0a17d531f2f845987eeea28d34"
+    },
+    {
+      "path": "expected/impact.json",
+      "role": "expected-impact-model",
+      "authority": "fixture-adjudication",
+      "revision": "impact-v1",
+      "epistemicStatus": "validated",
+      "determination": "bounded",
+      "sha256": "ba2a7c1f5a15ff7f69f0a05d3d7896277a712cebc2439029037f32c45c2540f7"
+    },
+    {
+      "path": "expected/intent.json",
+      "role": "expected-feature-intent",
+      "authority": "fixture-adjudication",
+      "revision": "intent-v1",
+      "epistemicStatus": "validated",
+      "determination": "bounded",
+      "sha256": "5397b84bd292c21240e56be9668ff66e7e83e2020ba1ecdee4dc058ff7d0fa43"
+    },
+    {
+      "path": "expected/requirements.json",
+      "role": "expected-requirements",
+      "authority": "fixture-adjudication",
+      "revision": "requirements-v1",
+      "epistemicStatus": "validated",
+      "determination": "bounded",
+      "sha256": "a3f4791dfc793544cc50e87f8e9e81c73f8fe4fc77b7b3574373609c11c4d891"
+    },
+    {
+      "path": "expected/tests.json",
+      "role": "expected-test-plan",
+      "authority": "fixture-adjudication",
+      "revision": "tests-v1",
+      "epistemicStatus": "validated",
+      "determination": "bounded",
+      "sha256": "7acaaa47ad56cc3cab44e31b073ec8d8422cc1a4ea24fb2356bb2ff5b32f6a5a"
+    },
+    {
+      "path": "repository/package.json",
+      "role": "repository-manifest",
+      "authority": "fixture-repository",
+      "revision": "fixture-repository-0001",
+      "epistemicStatus": "observed",
+      "determination": "determined",
+      "sha256": "4d1c235ab765cf299e3d0df241967ec3a6a6930ca106311919d03a9581d60569"
+    },
+    {
+      "path": "repository/src/api/workspace-settings.ts",
+      "role": "repository-api",
+      "authority": "fixture-repository",
+      "revision": "fixture-repository-0001",
+      "epistemicStatus": "observed",
+      "determination": "determined",
+      "sha256": "71bfcdf6ed4bba593dcbf4ca6042787af81cec2c5da5c58d74da09e607ea7ce2"
+    },
+    {
+      "path": "repository/src/cache/notification-preference-cache.ts",
+      "role": "repository-cache",
+      "authority": "fixture-repository",
+      "revision": "fixture-repository-0001",
+      "epistemicStatus": "observed",
+      "determination": "determined",
+      "sha256": "780f43f857ee6cbc44b207177dfa50debda483a9abb9ab494336f3843c7791fd"
+    },
+    {
+      "path": "repository/src/delivery/notification-policy.ts",
+      "role": "repository-delivery-policy",
+      "authority": "fixture-repository",
+      "revision": "fixture-repository-0001",
+      "epistemicStatus": "observed",
+      "determination": "determined",
+      "sha256": "827dff74fece211efbcfe1ce053992411513b868b9b108c58941ce0113fdc778"
+    },
+    {
+      "path": "repository/src/migrations/001-notification-preferences.ts",
+      "role": "repository-migration",
+      "authority": "fixture-repository",
+      "revision": "fixture-repository-0001",
+      "epistemicStatus": "observed",
+      "determination": "determined",
+      "sha256": "848c3de148ad51229ae57a47384b8ed27cff00a38a7b3df07b19686d866976c6"
+    },
+    {
+      "path": "repository/src/model/notification-preference.ts",
+      "role": "repository-model",
+      "authority": "fixture-repository",
+      "revision": "fixture-repository-0001",
+      "epistemicStatus": "observed",
+      "determination": "determined",
+      "sha256": "d08ac65362bcd6ca41a28984026766f446215d8cd9e5620520bf35485ffb3580"
+    },
+    {
+      "path": "repository/src/tests/notification-preferences.test.ts",
+      "role": "repository-cache-test",
+      "authority": "fixture-repository",
+      "revision": "fixture-repository-0001",
+      "epistemicStatus": "observed",
+      "determination": "determined",
+      "sha256": "faa8d46fac96138c62cdb16c7b65847b7868d17213fd9d8607b0f479c5b8a916"
+    },
+    {
+      "path": "repository/src/tests/security-alerts.test.ts",
+      "role": "repository-security-test",
+      "authority": "fixture-repository",
+      "revision": "fixture-repository-0001",
+      "epistemicStatus": "observed",
+      "determination": "determined",
+      "sha256": "a06545dda8fb88af448f7b12e79cf034f83c0fc7b17fa491bc455e148e7888f3"
+    },
+    {
+      "path": "repository/src/ui/notification-settings.ts",
+      "role": "repository-ui",
+      "authority": "fixture-repository",
+      "revision": "fixture-repository-0001",
+      "epistemicStatus": "observed",
+      "determination": "determined",
+      "sha256": "906b366afb0cbb7f9c42d9687424ba192ee60c5e3dcb71b3c6f8db6fcfb4b145"
+    },
+    {
+      "path": "repository/tsconfig.json",
+      "role": "repository-tooling",
+      "authority": "fixture-repository",
+      "revision": "fixture-repository-0001",
+      "epistemicStatus": "observed",
+      "determination": "determined",
+      "sha256": "7e03981cb6aa8491f217c930204fb334209f8914247f6eb19ec4ccefd53b308f"
+    },
+    {
+      "path": "sources/cache-incident.json",
+      "role": "cache-incident",
+      "authority": "incident-review",
+      "revision": "notification-cache-incident-2026-07-14",
+      "epistemicStatus": "reported",
+      "determination": "determined",
+      "sha256": "c482b75274c964a14448b854809348e4cc68d5decb028b8c4ac4f4edf2749e01"
+    },
+    {
+      "path": "sources/product-evidence.json",
+      "role": "product-evidence",
+      "authority": "product-research",
+      "revision": "product-evidence-v3",
+      "epistemicStatus": "reported",
+      "determination": "suggestive",
+      "sha256": "a6909e40205e2495e032629a68f0f728a1142531f3a5fec8c7536ca7cb09e8a2"
+    },
+    {
+      "path": "sources/raw-request.txt",
+      "role": "raw-feature-request",
+      "authority": "user-provided",
+      "revision": "request-v1",
+      "epistemicStatus": "reported",
+      "determination": "determined",
+      "sha256": "7cd3d2bcfeb63f7a0c233a77b8ca86e6f7c7619eabef151736249e4dcfa0aff5"
+    },
+    {
+      "path": "sources/security-policy.json",
+      "role": "security-policy",
+      "authority": "security-policy",
+      "revision": "security-notification-policy-v2",
+      "epistemicStatus": "observed",
+      "determination": "determined",
+      "sha256": "b6d529651b191021b99ca5f44d0ec1ab440b42b754768eeab5d50d1037247e7a"
+    },
+    {
+      "path": "sources/workspace-scope-decision.json",
+      "role": "workspace-scope-decision",
+      "authority": "product-architecture",
+      "revision": "notification-scope-decision-v1",
+      "epistemicStatus": "observed",
+      "determination": "determined",
+      "sha256": "ead70de2d5abce4432061a8a459b5f00661fd1ff756f6b01a4a0d1e19054fe79"
+    }
+  ]
+}

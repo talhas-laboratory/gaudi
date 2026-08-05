@@ -1,0 +1,13 @@
+{
+  "sourceId": "SRC-SECURITY-POLICY-001",
+  "authority": "security-policy",
+  "revision": "security-notification-policy-v2",
+  "epistemicStatus": "observed",
+  "determination": "determined",
+  "policy": {
+    "protectedCategory": "security_alert",
+    "statement": "Security alerts are mandatory and cannot be disabled by a workspace preference.",
+    "enforcement": "server-side-delivery-policy",
+    "requiredApprovalForChange": "security-authority"
+  }
+}

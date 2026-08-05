@@ -1,0 +1,124 @@
+{
+  "impactModelId": "IMPACT-NOTIFICATION-PREFERENCES-001",
+  "authority": "fixture-adjudication",
+  "revision": "impact-v1",
+  "epistemicStatus": "validated",
+  "determination": "bounded",
+  "repositoryRevision": "notification-preferences-fixture-v1",
+  "sourceRefs": [
+    "expected/intent.json",
+    "sources/cache-incident.json",
+    "sources/security-policy.json",
+    "sources/workspace-scope-decision.json"
+  ],
+  "affectedElements": [
+    {
+      "path": "repository/src/model/notification-preference.ts",
+      "kind": "persistence-model",
+      "relation": "schema-change",
+      "reason": "The coarse enabled value must represent optional category choices while retaining workspace ownership.",
+      "confidence": "high",
+      "epistemicStatus": "inferred",
+      "determination": "bounded"
+    },
+    {
+      "path": "repository/src/migrations/001-notification-preferences.ts",
+      "kind": "migration",
+      "relation": "schema-change",
+      "reason": "Existing preference rows need a documented default during the model transition.",
+      "confidence": "high",
+      "epistemicStatus": "inferred",
+      "determination": "bounded"
+    },
+    {
+      "path": "repository/src/delivery/notification-policy.ts",
+      "kind": "delivery-policy",
+      "relation": "protected-class-enforcement",
+      "reason": "Mandatory security alerts must be enforced independently of stored optional settings.",
+      "confidence": "high",
+      "epistemicStatus": "inferred",
+      "determination": "determined"
+    },
+    {
+      "path": "repository/src/api/workspace-settings.ts",
+      "kind": "api",
+      "relation": "configuration-surface",
+      "reason": "Workspace-scoped preference reads and writes are exposed through the settings API.",
+      "confidence": "high",
+      "epistemicStatus": "observed",
+      "determination": "determined"
+    },
+    {
+      "path": "repository/src/ui/notification-settings.ts",
+      "kind": "ui",
+      "relation": "configuration-surface",
+      "reason": "The settings UI exposes the optional notification control and must not be the only policy boundary.",
+      "confidence": "medium",
+      "epistemicStatus": "inferred",
+      "determination": "bounded"
+    },
+    {
+      "path": "repository/src/cache/notification-preference-cache.ts",
+      "kind": "cache",
+      "relation": "staleness-risk",
+      "reason": "Preference changes must invalidate cached delivery inputs after the known stale-cache incident.",
+      "confidence": "high",
+      "epistemicStatus": "inferred",
+      "determination": "determined"
+    },
+    {
+      "path": "repository/src/tests/security-alerts.test.ts",
+      "kind": "test",
+      "relation": "invariant-regression",
+      "reason": "Existing security-alert behavior is the regression oracle for the protected category.",
+      "confidence": "high",
+      "epistemicStatus": "observed",
+      "determination": "determined"
+    },
+    {
+      "path": "repository/src/tests/notification-preferences.test.ts",
+      "kind": "test",
+      "relation": "cache-regression",
+      "reason": "The fixture includes the cache invalidation path implicated by the incident.",
+      "confidence": "medium",
+      "epistemicStatus": "inferred",
+      "determination": "bounded"
+    }
+  ],
+  "causalPaths": [
+    {
+      "pathId": "PATH-UI-API-MODEL",
+      "elements": [
+        "repository/src/ui/notification-settings.ts",
+        "repository/src/api/workspace-settings.ts",
+        "repository/src/model/notification-preference.ts"
+      ],
+      "relation": "configuration-write"
+    },
+    {
+      "pathId": "PATH-MODEL-CACHE-DELIVERY",
+      "elements": [
+        "repository/src/model/notification-preference.ts",
+        "repository/src/cache/notification-preference-cache.ts",
+        "repository/src/delivery/notification-policy.ts"
+      ],
+      "relation": "delivery-evaluation-and-invalidation"
+    },
+    {
+      "pathId": "PATH-MIGRATION-TEST",
+      "elements": [
+        "repository/src/migrations/001-notification-preferences.ts",
+        "repository/src/tests/notification-preferences.test.ts"
+      ],
+      "relation": "migration-regression"
+    }
+  ],
+  "candidateOnly": [
+    {
+      "statement": "The exact category table shape is a candidate until OQ-NOTIF-CATEGORY-TAXONOMY is resolved.",
+      "epistemicStatus": "generated",
+      "determination": "underdetermined",
+      "sourceRefs": ["sources/product-evidence.json", "sources/workspace-scope-decision.json"]
+    }
+  ]
+}

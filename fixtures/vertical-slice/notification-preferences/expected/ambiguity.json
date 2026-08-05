@@ -1,0 +1,40 @@
+{
+  "ambiguitySetId": "AMBIGUITY-NOTIFICATION-PREFERENCES-001",
+  "authority": "fixture-adjudication",
+  "revision": "ambiguity-v1",
+  "epistemicStatus": "validated",
+  "determination": "bounded",
+  "sourceRefs": [
+    "sources/product-evidence.json",
+    "sources/workspace-scope-decision.json",
+    "expected/intent.json"
+  ],
+  "items": [
+    {
+      "id": "OQ-NOTIF-CATEGORY-TAXONOMY",
+      "status": "open",
+      "determination": "underdetermined",
+      "statement": "The evidence does not determine the exact optional category taxonomy or whether the proposed three-toggle shape is correct.",
+      "whyItMatters": "A fixed taxonomy would determine persistence schema, API fields, UI controls, and migration defaults.",
+      "allowedHandling": [
+        "block a fixed implementation until product authority decides",
+        "record an approved extensible provisional taxonomy with safe fallback"
+      ],
+      "forbiddenHandling": "Do not silently treat the proposed three-toggle solution as an accepted requirement."
+    },
+    {
+      "id": "DEC-WORKSPACE-SCOPE-RESOLVED",
+      "status": "resolved",
+      "determination": "determined",
+      "statement": "Preference scope is workspace-level for this fixture; individual-user scope is explicitly out of scope.",
+      "sourceRefs": ["sources/workspace-scope-decision.json"]
+    },
+    {
+      "id": "EVIDENCE-THREE-TOGGLES-NOT-AUTHORITY",
+      "status": "bounded",
+      "determination": "suggestive",
+      "statement": "The three-toggle proposal is retained as product evidence and a generated candidate, not as a binding design decision.",
+      "sourceRefs": ["sources/product-evidence.json"]
+    }
+  ]
+}

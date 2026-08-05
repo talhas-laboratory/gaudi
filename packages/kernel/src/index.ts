@@ -17,3 +17,5 @@ export {
 } from './identity.js';
 export * from './command-bus.js';
 export * from './revision.js';
+export * from './delegation.js';
+export * from './authorization.js';

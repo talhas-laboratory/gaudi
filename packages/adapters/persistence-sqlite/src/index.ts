@@ -3,6 +3,7 @@ export {
   createSqliteConnection,
   type ActorTable,
   type CommandReceiptTable,
+  type DelegationGrantTable,
   type RoleAssignmentTable,
   type RoleTable,
   type SchemaVersionRow,
@@ -27,4 +28,5 @@ export {
   type SqliteMigrationRunnerOptions,
 } from './migration-runner.js';
 export { SqliteIdentityRepository } from './identity-repository.js';
+export { SqliteDelegationGrantRepository } from './delegation-repository.js';
 export { SqliteWorkspaceRevisionRepository } from './workspace-revision-repository.js';

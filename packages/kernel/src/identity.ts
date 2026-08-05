@@ -103,6 +103,10 @@ export interface IdentityRepository {
   createRole(tenantId: TenantId, input: CreateRoleInput): Promise<RoleRecord>;
   getRole(tenantId: TenantId, roleId: RoleId): Promise<RoleRecord | null>;
   assignRole(tenantId: TenantId, input: AssignRoleInput): Promise<RoleAssignmentRecord>;
+  listRoleAssignments(
+    tenantId: TenantId,
+    workspaceId: WorkspaceId,
+  ): Promise<readonly RoleAssignmentRecord[]>;
   getRoleAssignment(
     tenantId: TenantId,
     assignmentId: RoleAssignmentId,

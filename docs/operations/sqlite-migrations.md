@@ -95,3 +95,17 @@ increments the revision in the same statement. A successful update from revision
 an outdated expected revision returns `STALE_REVISION` with expected/actual values and performs no
 write. A missing or cross-tenant workspace returns `NOT_FOUND`. Workspace status is deliberately not
 changed by this helper; lifecycle transition policy belongs to later governance commands.
+
+## Role and delegation evaluation
+
+`0004_delegation-grants.sql` stores one-hop grants with composite tenant/workspace/actor foreign
+keys, exact action/object scopes (or the explicit `*` scope), a non-negative risk ceiling, expiry,
+revocation, and revision `1` at creation. `SqliteDelegationGrantRepository` requires explicit tenant
+and workspace scope for reads and rejects mismatched parent records before insertion.
+
+`RoleDelegationEvaluator` is deterministic and default-deny. It accepts explicit role capability
+bindings rather than deriving authority from role names. A direct active role can allow a request when
+the action, object, and risk fit. A delegation can allow only when the grantee, scope, and time fit
+and the grantor has a direct capability at least as broad as the grant. Expiry or revocation at the
+evaluation instant denies immediately; delegation chains, policy inheritance, approvals, and richer
+scope languages are deferred to later M1 tasks.

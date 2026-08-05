@@ -149,6 +149,20 @@ function splitSqlStatements(source: string): readonly string[] {
   let quote: "'" | '"' | '`' | null = null;
   let lineComment = false;
   let blockComment = false;
+  let currentWord = '';
+  let triggerBodyDepth = 0;
+
+  const flushWord = (): void => {
+    if (currentWord.length === 0) return;
+    const word = currentWord.toUpperCase();
+    if (triggerBodyDepth > 0) {
+      if (word === 'BEGIN') triggerBodyDepth += 1;
+      if (word === 'END') triggerBodyDepth -= 1;
+    } else if (word === 'BEGIN' && /^\s*CREATE\s+TRIGGER\b/i.test(current)) {
+      triggerBodyDepth = 1;
+    }
+    currentWord = '';
+  };
 
   for (let index = 0; index < source.length; index += 1) {
     const character = source[index];
@@ -165,11 +179,13 @@ function splitSqlStatements(source: string): readonly string[] {
       continue;
     }
     if (!quote && character === '-' && nextCharacter === '-') {
+      flushWord();
       lineComment = true;
       index += 1;
       continue;
     }
     if (!quote && character === '/' && nextCharacter === '*') {
+      flushWord();
       blockComment = true;
       index += 1;
       continue;
@@ -187,17 +203,29 @@ function splitSqlStatements(source: string): readonly string[] {
       continue;
     }
     if (character === "'" || character === '"' || character === '`') {
+      flushWord();
       quote = character;
       current += character;
       continue;
     }
+    if (character !== undefined && /[A-Za-z0-9_]/.test(character)) {
+      currentWord += character;
+      current += character;
+      continue;
+    }
+    flushWord();
     if (character === ';') {
-      if (current.trim().length > 0) statements.push(current.trim());
-      current = '';
+      if (triggerBodyDepth > 0) {
+        current += character;
+      } else {
+        if (current.trim().length > 0) statements.push(current.trim());
+        current = '';
+      }
       continue;
     }
     current += character;
   }
+  flushWord();
   if (current.trim().length > 0) statements.push(current.trim());
   return statements;
 }

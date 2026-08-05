@@ -167,6 +167,22 @@ policy registry task owns those decisions.
 
 **Implementation record:** `ADR-0007` and `TASK-M1-005`.
 
+## DEC-019 — Bounded policy registry and immutable snapshots
+
+**Status:** accepted for M1 implementation
+
+**Decision:** Store immutable tenant/workspace policy definitions by positive version and assemble
+reconstructable workspace snapshots with tenant precedence `0` and workspace precedence `1`. Keep
+policy semantics behind an inspectable `PolicyTighteningEvaluator`; only equal or tightening
+workspace definitions are accepted without an override. Loosening or incomparable definitions
+require an exact, authorized, expiring `PolicyOverrideRecord` with rationale and audit linkage.
+
+**Rationale:** The kernel needs deterministic policy inputs without silently inventing a general policy
+language or allowing narrower configuration to weaken broader constraints. Exact snapshots preserve
+the policy versions used by later authorization and evaluator decisions.
+
+**Implementation record:** `ADR-0008` and `TASK-M1-007`.
+
 ## Superseded or corrected propositions
 
 - “Every operator can be universal if context changes” is superseded by DEC-008.

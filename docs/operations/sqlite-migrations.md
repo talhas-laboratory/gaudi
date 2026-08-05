@@ -124,3 +124,19 @@ allows only `ALLOW`, requires the bound approver to decide, and exposes typed `U
 whose `expires_at` is at or before the evaluation clock is materialized as `expired`; revocation is
 immediate. `findApplicable` matches all scope, target, and revision fields and returns only an
 approved, unrevoked, unexpired record, so approval for revision `N` cannot satisfy revision `N+1`.
+
+## Versioned policy definitions and snapshots
+
+`0006_policy-registry.sql` stores immutable policy definitions by tenant/workspace scope, policy type,
+and positive version. Definitions are JSON bodies with a canonical content hash; the adapter never
+updates an applied definition. A snapshot selects the highest `active` version for each policy type at
+tenant precedence `0` and workspace precedence `1`, and stores both selected records plus a content
+hash of the exact assembly.
+
+The registry does not execute policy JSON. An injected, versioned tightening evaluator must mark a
+workspace definition as `equal` or `tightens` relative to its tenant definition. A `loosens` or
+`incomparable` result is blocked unless an exact, authorized `PolicyOverrideRecord` supplies rationale,
+approver, expiry, and evidence linkage. Overrides are persisted and linked to the snapshot item; an
+expired, mismatched, denied, or missing override fails closed. Snapshot, item, override, and policy
+definition rows are immutable, and SQLite triggers enforce scope relationships at the database
+boundary in addition to repository checks.

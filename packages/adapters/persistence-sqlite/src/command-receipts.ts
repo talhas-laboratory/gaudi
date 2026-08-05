@@ -1,17 +1,19 @@
 import type { Kysely, Transaction } from 'kysely';
 import {
-  CommandBusError,
   IdempotencyConflictError,
+  type CommandClock,
   type CommandReceipt,
   type CommandReceiptReader,
   type CommandScope,
   type CommandTransaction,
   type CommandTransactionManager,
   type CommandExecutionResult,
+  type CommandTransactionScope,
 } from '@gaudi/kernel';
-import { serializeCanonicalJson, type EventEnvelope } from '@gaudi/contracts';
+import { serializeCanonicalJson, type UtcTimestamp } from '@gaudi/contracts';
 
 import type { CommandReceiptTable, SqliteDatabase } from './database.js';
+import { appendDomainEvent, enqueueOutboxMessage } from './event-outbox-repository.js';
 
 type SqliteExecutor = Kysely<SqliteDatabase> | Transaction<SqliteDatabase>;
 
@@ -77,37 +79,30 @@ export class SqliteCommandReceiptStore implements CommandReceiptReader {
   }
 }
 
-/**
- * Provides the command transaction boundary before event/outbox persistence is
- * introduced by TASK-M1-008. Unsupported writes fail inside the transaction;
- * they are never silently discarded.
- */
+export interface SqliteCommandTransactionManagerOptions {
+  readonly clock?: CommandClock;
+}
+
 export class SqliteCommandTransactionManager implements CommandTransactionManager {
   readonly #db: Kysely<SqliteDatabase>;
+  readonly #clock: CommandClock;
 
-  constructor(db: Kysely<SqliteDatabase>) {
+  constructor(db: Kysely<SqliteDatabase>, options: SqliteCommandTransactionManagerOptions = {}) {
     this.#db = db;
+    this.#clock = options.clock ?? { now: () => new Date().toISOString() as UtcTimestamp };
   }
 
   async run<TResult>(
     work: (transaction: CommandTransaction) => Promise<TResult>,
+    scope?: CommandTransactionScope,
   ): Promise<TResult> {
     return this.#db.transaction().execute(async (transaction) => {
       const receipts = new SqliteCommandReceiptStore(transaction);
       const commandTransaction: CommandTransaction = {
         recordReceipt: (receipt) => receipts.save(receipt),
-        appendEvent: async (_event: EventEnvelope<unknown>) => {
-          throw new CommandBusError(
-            'CAPABILITY_UNAVAILABLE',
-            'SQLite command transactions do not persist domain events until TASK-M1-008',
-          );
-        },
-        enqueueOutbox: async (_message) => {
-          throw new CommandBusError(
-            'CAPABILITY_UNAVAILABLE',
-            'SQLite command transactions do not persist outbox messages until TASK-M1-008',
-          );
-        },
+        appendEvent: (event) => appendDomainEvent(transaction, event, scope),
+        enqueueOutbox: (message) =>
+          enqueueOutboxMessage(transaction, message, this.#clock.now(), scope),
       };
       return work(commandTransaction);
     });

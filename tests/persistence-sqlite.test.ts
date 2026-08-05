@@ -62,6 +62,7 @@ describe('SQLite persistence adapter', () => {
         '0004_delegation-grants',
         '0005_approvals',
         '0006_policy-registry',
+        '0007_events-outbox',
       ]);
       await expect(runner.verify()).resolves.toMatchObject({ pending: [] });
 

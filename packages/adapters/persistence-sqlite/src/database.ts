@@ -66,6 +66,47 @@ export interface CommandReceiptTable {
   created_at: string;
 }
 
+export interface DomainEventTable {
+  id: string;
+  tenant_id: string;
+  workspace_id: string;
+  aggregate_type: string;
+  aggregate_id: string;
+  aggregate_revision: number;
+  event_type: string;
+  schema_version: number;
+  payload_json: string;
+  correlation_id: string;
+  causation_id: string | null;
+  occurred_at: string;
+  actor_id: string;
+}
+
+export interface OutboxMessageTable {
+  id: string;
+  tenant_id: string;
+  workspace_id: string;
+  event_id: string;
+  topic: string;
+  payload_json: string;
+  status: string;
+  attempts: number;
+  available_at: string;
+  lease_owner: string | null;
+  lease_expires_at: string | null;
+  last_error: string | null;
+  dedupe_key: string;
+}
+
+export interface DeadLetterTable {
+  id: string;
+  outbox_message_id: string;
+  final_error: string;
+  payload_artifact_id: string | null;
+  created_at: string;
+  resolved_at: string | null;
+}
+
 export interface DelegationGrantTable {
   id: string;
   tenant_id: string;
@@ -151,6 +192,9 @@ export interface SqliteDatabase {
   roles: RoleTable;
   role_assignments: RoleAssignmentTable;
   command_receipts: CommandReceiptTable;
+  domain_events: DomainEventTable;
+  outbox_messages: OutboxMessageTable;
+  dead_letters: DeadLetterTable;
   delegation_grants: DelegationGrantTable;
   approvals: ApprovalTable;
   policy_definitions: PolicyDefinitionTable;

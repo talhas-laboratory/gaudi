@@ -4,7 +4,10 @@ export {
   type ApprovalTable,
   type ActorTable,
   type CommandReceiptTable,
+  type DeadLetterTable,
   type DelegationGrantTable,
+  type DomainEventTable,
+  type OutboxMessageTable,
   type PolicyDefinitionTable,
   type PolicyOverrideTable,
   type PolicySnapshotItemTable,
@@ -37,3 +40,8 @@ export { SqliteDelegationGrantRepository } from './delegation-repository.js';
 export { SqliteWorkspaceRevisionRepository } from './workspace-revision-repository.js';
 export { SqliteApprovalRepository } from './approval-repository.js';
 export { SqlitePolicyRepository } from './policy-repository.js';
+export {
+  SqliteEventOutboxRepository,
+  appendDomainEvent,
+  enqueueOutboxMessage,
+} from './event-outbox-repository.js';

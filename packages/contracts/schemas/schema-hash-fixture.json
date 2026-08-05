@@ -1,0 +1,31 @@
+{
+  "canonicalizationVersion": "gaudi-json-c14n-v1",
+  "schemaVersion": 1,
+  "hashAlgorithm": "sha256",
+  "schemas": [
+    {
+      "name": "command-envelope",
+      "filename": "command-envelope.schema.json",
+      "id": "gaudi://contracts/envelopes/command",
+      "hash": "af691e3ade61778c0a5ecf920c61d2013c0894814ee54639bf0aea90774d03a9"
+    },
+    {
+      "name": "error-envelope",
+      "filename": "error-envelope.schema.json",
+      "id": "gaudi://contracts/envelopes/error",
+      "hash": "d7469d0ae416739a18f46dbbb2523bdc8fbf50568a4be808f07195bd16d21424"
+    },
+    {
+      "name": "event-envelope",
+      "filename": "event-envelope.schema.json",
+      "id": "gaudi://contracts/envelopes/event",
+      "hash": "4fc73ee6f888966993db4bfa8fcdb47bbbfce295e57178a9bc9e5101f779be0b"
+    },
+    {
+      "name": "record-meta",
+      "filename": "record-meta.schema.json",
+      "id": "gaudi://contracts/envelopes/record-meta",
+      "hash": "55b237e82e4a6625bb5e428fdadb7ce0f3e3f6f44ad479c231df0a81608ec38d"
+    }
+  ]
+}

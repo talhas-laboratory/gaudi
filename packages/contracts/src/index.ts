@@ -1,3 +1,44 @@
-// TASK-M0-002 establishes the public package boundary only.
-// Runtime schemas and exported contract types begin in TASK-M0-003.
-export {};
+export {
+  ActorIdSchema,
+  CommandIdSchema,
+  CorrelationIdSchema,
+  GAUDI_SCHEMA_DRAFT,
+  GAUDI_SCHEMA_VERSION,
+  GaudiIdSchema,
+  IdempotencyKeySchema,
+  TenantIdSchema,
+  WorkspaceIdSchema,
+  type ActorId,
+  type CommandId,
+  type CorrelationId,
+  type GaudiId,
+  type IdempotencyKey,
+  type TenantId,
+  type WorkspaceId,
+} from './schema/common.js';
+export {
+  CommandEnvelopeSchema,
+  ErrorCodeSchema,
+  ErrorEnvelopeSchema,
+  EventEnvelopeSchema,
+  RecordMetaSchema,
+  type CommandEnvelope,
+  type ErrorCode,
+  type ErrorEnvelope,
+  type EventEnvelope,
+  type RecordMeta,
+} from './schema/envelopes.js';
+export {
+  DeterminationSchema,
+  EpistemicStatusSchema,
+  type Determination,
+  type EpistemicStatus,
+} from './schema/epistemic.js';
+export {
+  CANONICALIZATION_VERSION,
+  SCHEMA_HASH_ALGORITHM,
+  hashSchema,
+  serializeSchema,
+} from './schema/serialization.js';
+export { CoreSchemas } from './schema/registry.js';
+export { UtcTimestampSchema, type UtcTimestamp } from './schema/timestamp.js';

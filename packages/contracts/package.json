@@ -11,10 +11,16 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "schemas"
   ],
   "scripts": {
     "build": "tsc -b",
-    "clean": "tsc -b --clean"
+    "clean": "tsc -b --clean",
+    "generate:schemas": "pnpm build && node scripts/generate-schemas.mjs",
+    "test": "pnpm build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "0.34.52"
   }
 }

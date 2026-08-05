@@ -60,6 +60,7 @@ describe('SQLite persistence adapter', () => {
         '0002_identity-scope',
         '0003_command-receipts',
         '0004_delegation-grants',
+        '0005_approvals',
       ]);
       await expect(runner.verify()).resolves.toMatchObject({ pending: [] });
 

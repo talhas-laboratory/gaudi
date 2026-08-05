@@ -107,5 +107,20 @@ and workspace scope for reads and rejects mismatched parent records before inser
 bindings rather than deriving authority from role names. A direct active role can allow a request when
 the action, object, and risk fit. A delegation can allow only when the grantee, scope, and time fit
 and the grantor has a direct capability at least as broad as the grant. Expiry or revocation at the
-evaluation instant denies immediately; delegation chains, policy inheritance, approvals, and richer
-scope languages are deferred to later M1 tasks.
+evaluation instant denies immediately; delegation chains, policy inheritance, and richer scope
+languages remain deferred to later M1 tasks.
+
+## Exact-target approvals
+
+`0005_approvals.sql` stores approvals with explicit tenant/workspace scope, target type and ID,
+target revision, bound approver, decision, expiry, revocation, and an optional evidence-artifact
+reference. The target columns are never updated by a transition. Composite foreign keys prevent an
+approval from naming a workspace or approver owned by another tenant; evidence is only a reference
+until the artifact store is implemented.
+
+`ApprovalService` authorizes creation, decision, and revocation through an injected authorizer. It
+allows only `ALLOW`, requires the bound approver to decide, and exposes typed `UNAUTHORIZED`,
+`APPROVAL_REQUIRED`, `NOT_FOUND`, and `ILLEGAL_TRANSITION` failures. A pending or approved approval
+whose `expires_at` is at or before the evaluation clock is materialized as `expired`; revocation is
+immediate. `findApplicable` matches all scope, target, and revision fields and returns only an
+approved, unrevoked, unexpired record, so approval for revision `N` cannot satisfy revision `N+1`.

@@ -1,0 +1,62 @@
+{
+  "requirementSetId": "REQSET-NOTIFICATION-PREFERENCES-001",
+  "authority": "fixture-adjudication",
+  "revision": "requirements-v1",
+  "epistemicStatus": "validated",
+  "determination": "bounded",
+  "sourceRefs": ["expected/intent.json", "expected/impact.json"],
+  "requirements": [
+    {
+      "id": "REQ-OPTIONAL-CATEGORY-CONFIGURATION",
+      "type": "behavioral",
+      "statement": "The system shall allow an authorized workspace actor to disable an optional notification category and persist that choice.",
+      "priority": "must",
+      "sourceRefs": ["expected/intent.json#AC-OPTIONAL-CATEGORY-CONTROL"],
+      "acceptanceTestRefs": ["TEST-OPTIONAL-CATEGORY-DISABLES"]
+    },
+    {
+      "id": "REQ-SECURITY-ALERT-PROTECTION",
+      "type": "invariant",
+      "statement": "The system shall deliver security alerts even when optional notification preferences are disabled.",
+      "priority": "must",
+      "sourceRefs": [
+        "sources/security-policy.json",
+        "expected/intent.json#INV-SECURITY-ALERTS-MANDATORY"
+      ],
+      "acceptanceTestRefs": ["TEST-SECURITY-ALERT-CANNOT-DISABLE"]
+    },
+    {
+      "id": "REQ-EXISTING-PREFERENCE-MIGRATION",
+      "type": "migration",
+      "statement": "The system shall migrate existing preference rows using documented defaults and preserve their prior effective behavior.",
+      "priority": "must",
+      "sourceRefs": ["expected/intent.json#INV-PREFERENCE-MIGRATION-NO-SILENT-LOSS"],
+      "acceptanceTestRefs": ["TEST-EXISTING-PREFERENCE-MIGRATES"]
+    },
+    {
+      "id": "REQ-CACHE-INVALIDATION",
+      "type": "regression",
+      "statement": "The system shall invalidate the workspace delivery-preference cache after a preference change.",
+      "priority": "must",
+      "sourceRefs": ["sources/cache-incident.json"],
+      "acceptanceTestRefs": ["TEST-PREFERENCE-INVALIDATES-CACHE"]
+    },
+    {
+      "id": "REQ-WORKSPACE-ISOLATION",
+      "type": "authorization",
+      "statement": "A preference change in one workspace shall not affect delivery evaluation for another workspace.",
+      "priority": "must",
+      "sourceRefs": ["sources/workspace-scope-decision.json"],
+      "acceptanceTestRefs": ["TEST-WORKSPACE-ISOLATION"]
+    },
+    {
+      "id": "REQ-UNKNOWN-CATEGORY-FALLBACK",
+      "type": "compatibility",
+      "statement": "An unknown category shall follow a safe, explicitly documented fallback rather than disabling a protected category.",
+      "priority": "should",
+      "sourceRefs": ["expected/intent.json#OQ-NOTIF-CATEGORY-TAXONOMY"],
+      "acceptanceTestRefs": ["TEST-UNKNOWN-CATEGORY-FALLBACK"],
+      "blockedUntil": "OQ-NOTIF-CATEGORY-TAXONOMY is resolved or an extensible fallback is approved"
+    }
+  ]
+}

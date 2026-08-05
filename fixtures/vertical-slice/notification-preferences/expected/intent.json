@@ -1,0 +1,82 @@
+{
+  "intentId": "INTENT-NOTIFICATION-PREFERENCES-001",
+  "representationType": "feature-intent",
+  "authority": "fixture-adjudication",
+  "revision": "intent-v1",
+  "epistemicStatus": "validated",
+  "determination": "bounded",
+  "sourceRefs": [
+    "sources/raw-request.txt",
+    "sources/product-evidence.json",
+    "sources/security-policy.json",
+    "sources/workspace-scope-decision.json",
+    "sources/cache-incident.json"
+  ],
+  "outcome": {
+    "statement": "Users can configure optional notification categories without losing mandatory security communication.",
+    "epistemicStatus": "inferred",
+    "determination": "bounded",
+    "sourceRefs": [
+      "sources/raw-request.txt",
+      "sources/product-evidence.json",
+      "sources/security-policy.json"
+    ]
+  },
+  "invariants": [
+    {
+      "id": "INV-SECURITY-ALERTS-MANDATORY",
+      "statement": "Security alerts remain enabled regardless of workspace preference values.",
+      "epistemicStatus": "validated",
+      "determination": "determined",
+      "sourceRefs": ["sources/security-policy.json"]
+    },
+    {
+      "id": "INV-PREFERENCE-MIGRATION-NO-SILENT-LOSS",
+      "statement": "Existing preferences migrate to documented defaults without silently losing the prior effective behavior.",
+      "epistemicStatus": "generated",
+      "determination": "bounded",
+      "sourceRefs": ["sources/cache-incident.json", "sources/workspace-scope-decision.json"]
+    }
+  ],
+  "scope": {
+    "level": "workspace",
+    "epistemicStatus": "validated",
+    "determination": "determined",
+    "sourceRefs": ["sources/workspace-scope-decision.json"]
+  },
+  "nonGoals": [
+    {
+      "statement": "Introducing individual-user notification preferences.",
+      "epistemicStatus": "validated",
+      "determination": "determined",
+      "sourceRefs": ["sources/workspace-scope-decision.json"]
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "OQ-NOTIF-CATEGORY-TAXONOMY",
+      "statement": "The exact optional notification category taxonomy is not determined by the available evidence.",
+      "epistemicStatus": "open",
+      "determination": "underdetermined",
+      "sourceRefs": ["sources/product-evidence.json", "sources/workspace-scope-decision.json"],
+      "blockingCondition": "Blocks a fixed schema or UI taxonomy unless an explicitly approved extensible provisional taxonomy is used."
+    }
+  ],
+  "acceptanceConditions": [
+    {
+      "id": "AC-OPTIONAL-CATEGORY-CONTROL",
+      "statement": "An optional category can be disabled and the choice persists.",
+      "sourceRefs": ["sources/raw-request.txt", "sources/product-evidence.json"]
+    },
+    {
+      "id": "AC-PROTECTED-CATEGORY",
+      "statement": "The protected security category cannot be disabled through the API or UI.",
+      "sourceRefs": ["sources/security-policy.json"]
+    },
+    {
+      "id": "AC-SCOPE-ISOLATION",
+      "statement": "A workspace preference does not affect another workspace.",
+      "sourceRefs": ["sources/workspace-scope-decision.json"]
+    }
+  ]
+}

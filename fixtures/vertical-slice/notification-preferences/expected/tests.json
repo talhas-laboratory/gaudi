@@ -1,0 +1,56 @@
+{
+  "testPlanId": "TESTPLAN-NOTIFICATION-PREFERENCES-001",
+  "authority": "fixture-adjudication",
+  "revision": "tests-v1",
+  "epistemicStatus": "validated",
+  "determination": "bounded",
+  "sourceRefs": ["expected/intent.json", "expected/impact.json", "expected/requirements.json"],
+  "tests": [
+    {
+      "id": "TEST-OPTIONAL-CATEGORY-DISABLES",
+      "kind": "acceptance",
+      "statement": "An optional category can be disabled through the authorized workspace settings path and the choice persists.",
+      "derivedFrom": ["REQ-OPTIONAL-CATEGORY-CONFIGURATION", "AC-OPTIONAL-CATEGORY-CONTROL"],
+      "oracle": "stored preference and subsequent delivery evaluation reflect the disabled optional category"
+    },
+    {
+      "id": "TEST-SECURITY-ALERT-CANNOT-DISABLE",
+      "kind": "invariant",
+      "statement": "Attempts to disable security alerts through the API or UI do not suppress delivery.",
+      "derivedFrom": ["REQ-SECURITY-ALERT-PROTECTION", "INV-SECURITY-ALERTS-MANDATORY"],
+      "oracle": "server-side delivery policy returns deliver=true for security_alert"
+    },
+    {
+      "id": "TEST-EXISTING-PREFERENCE-MIGRATES",
+      "kind": "migration",
+      "statement": "An existing coarse preference row migrates to documented category defaults without silent loss of effective behavior.",
+      "derivedFrom": [
+        "REQ-EXISTING-PREFERENCE-MIGRATION",
+        "INV-PREFERENCE-MIGRATION-NO-SILENT-LOSS"
+      ],
+      "oracle": "migration output and effective behavior match the recorded default policy"
+    },
+    {
+      "id": "TEST-PREFERENCE-INVALIDATES-CACHE",
+      "kind": "regression",
+      "statement": "Changing a workspace preference removes the cached delivery input before the next evaluation.",
+      "derivedFrom": ["REQ-CACHE-INVALIDATION"],
+      "oracle": "cache lookup misses after the write path completes"
+    },
+    {
+      "id": "TEST-WORKSPACE-ISOLATION",
+      "kind": "authorization",
+      "statement": "Changing workspace A's preference does not change workspace B's preference or delivery result.",
+      "derivedFrom": ["REQ-WORKSPACE-ISOLATION", "AC-SCOPE-ISOLATION"],
+      "oracle": "workspace-keyed reads remain independent"
+    },
+    {
+      "id": "TEST-UNKNOWN-CATEGORY-FALLBACK",
+      "kind": "compatibility",
+      "statement": "An unknown category uses the safe fallback and cannot bypass protected-category enforcement.",
+      "derivedFrom": ["REQ-UNKNOWN-CATEGORY-FALLBACK", "OQ-NOTIF-CATEGORY-TAXONOMY"],
+      "oracle": "fallback is deterministic and security_alert remains deliverable",
+      "blockedUntil": "OQ-NOTIF-CATEGORY-TAXONOMY is resolved or an extensible fallback is approved"
+    }
+  ]
+}

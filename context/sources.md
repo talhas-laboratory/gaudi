@@ -18,6 +18,8 @@ The initial corpus was synthesized from:
 3. `Station_Meta_Layer_Context_Document`, supplied as a DOCX.
 4. Previously established GAUDI/Holodeck/Thought Tube architectural decisions supplied through project continuity context.
 
+Verbatim copies of the three supplied files are preserved in [`source-material/original/`](source-material/original/README.md), together with SHA-256 checksums. These originals must not be edited in place; corrections or interpretations belong in the canonical corpus or a new source revision.
+
 The conversation contains the fullest reasoning and later corrections. The two DOCX documents are concise handoff summaries, not sufficiently detailed implementation specifications.
 
 ## Interpretation method

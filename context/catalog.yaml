@@ -1,0 +1,138 @@
+schema_version: 1
+corpus_id: gaudi-context
+updated: 2026-08-05
+authority_order:
+  - binding
+  - accepted
+  - canonical
+  - proposed
+  - open
+  - historical
+
+core:
+  product: GAUDI
+  definition_id: DEF-001
+  primary_purpose_id: PUR-001
+  primary_abstraction_id: DEF-003
+  first_workflow_id: PRD-CURSOR-MVP
+  reference_example_id: EX-FEATURE-001
+
+documents:
+  - id: CTX-PURPOSE
+    path: 00-purpose-and-vision.md
+    topics: [purpose, vision, outcomes]
+  - id: CTX-DEFINITION
+    path: 01-system-definition.md
+    topics: [definition, station, transformation]
+  - id: CTX-PRINCIPLES
+    path: 02-first-principles.md
+    topics: [invariants, evidence, architecture]
+  - id: CTX-VOCABULARY
+    path: 03-vocabulary.md
+    topics: [glossary, distinctions]
+  - id: CTX-BOUNDARIES
+    path: 04-boundaries-and-non-goals.md
+    topics: [scope, non-goals, failure-modes]
+  - id: ARC-OVERVIEW
+    path: architecture/overview.md
+    topics: [modules, layers, deployment]
+  - id: ARC-STATION
+    path: architecture/station-model.md
+    topics: [station, perception, readiness, lifecycle]
+  - id: ARC-CONTEXT
+    path: architecture/context-and-substrate.md
+    topics: [context, retrieval, substrate, attention]
+  - id: ARC-RUNTIME
+    path: architecture/runtime-and-graphs.md
+    topics: [world-graph, station-graph, derivation-graph, control-graph]
+  - id: ARC-GOVERNANCE
+    path: architecture/epistemics-and-governance.md
+    topics: [claims, provenance, authority, evaluators]
+  - id: PRD-CURSOR-MVP
+    path: product/cursor-mvp.md
+    topics: [cursor, feature-request, impact, tests]
+  - id: PRD-EXPERIENCE
+    path: product/experience-and-applications.md
+    topics: [ux, plugins, cockpit, applications]
+  - id: IMP-SEQUENCE
+    path: implementation/build-sequence.md
+    topics: [milestones, implementation]
+  - id: IMP-EVALUATION
+    path: implementation/evaluation-strategy.md
+    topics: [quality, benchmarks, tests]
+  - id: DEC-LOG
+    path: decisions/decision-log.md
+    topics: [decisions, rationale]
+  - id: OQ-INDEX
+    path: open-questions.md
+    topics: [unknowns, research]
+  - id: EX-FEATURE-001
+    path: examples/feature-request-walkthrough.md
+    topics: [reference-flow, derivation]
+  - id: CTX-QUERY-GUIDE
+    path: query-guide.md
+    topics: [retrieval, routing]
+
+accepted_decisions:
+  - DEC-001
+  - DEC-002
+  - DEC-003
+  - DEC-004
+  - DEC-005
+  - DEC-006
+  - DEC-007
+  - DEC-008
+  - DEC-009
+  - DEC-010
+  - DEC-011
+  - DEC-012
+  - DEC-013
+  - DEC-014
+
+open_questions:
+  milestone_0: [OQ-001, OQ-002, OQ-003, OQ-014]
+  kernel: [OQ-005, OQ-006, OQ-007, OQ-008, OQ-012, OQ-013]
+  repository_profile: [OQ-004, OQ-009, OQ-016]
+  experience: [OQ-010, OQ-011, OQ-015]
+  product_identity: [OQ-017]
+
+relations:
+  - from: GAUDI
+    type: implemented_as
+    to: semantic_control_plane
+  - from: station
+    type: executed_by
+    to: actor
+  - from: station
+    type: operates_over
+    to: local_world
+  - from: context_compiler
+    type: produces
+    to: context_plan
+  - from: substrate_recognizer
+    type: proposes
+    to: substrate_hypothesis
+  - from: operator_implementation
+    type: produces
+    to: representation
+  - from: evaluator
+    type: judges
+    to: output_and_derivation
+  - from: station_graph
+    type: coordinates
+    to: stations
+  - from: derivation_graph
+    type: justifies
+    to: claims_and_artifacts
+  - from: world_graph
+    type: represents
+    to: shared_world
+  - from: control_graph
+    type: schedules
+    to: station_instances
+  - from: embedded_plugin
+    type: exposes
+    to: local_world
+  - from: cockpit
+    type: inspects
+    to: meta_system

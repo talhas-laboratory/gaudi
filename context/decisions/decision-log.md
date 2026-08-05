@@ -1,0 +1,127 @@
+---
+id: DEC-LOG
+title: Architectural Decision Log
+status: canonical
+type: decisions
+updated: 2026-08-05
+tags: [decisions, adr, rationale, tradeoffs]
+---
+
+# Architectural decision log
+
+Each decision records the current accepted direction. Implementation-specific decisions should eventually move into individual ADR files while remaining indexed here.
+
+## DEC-001 — Independent semantic control plane
+
+**Status:** accepted
+
+**Decision:** Build GAUDI as a control plane integrated into existing tools, not as a replacement workspace.
+
+**Rationale:** Context and lineage need one durable semantic authority, while adoption friction is lowest when users remain in native tools.
+
+**Consequences:** Integrations stay thin; a cockpit is secondary; adapters and shared identity become important.
+
+## DEC-002 — Station as primary cognitive abstraction
+
+**Status:** accepted
+
+**Decision:** Model bounded transformations as stations rather than generic workflow nodes or persistent agents.
+
+**Rationale:** Purpose, perception, authority, epistemics, evaluation, and handoff remain meaningful even when the executing model changes.
+
+**Consequences:** Actor and station state are separate; station definitions are typed and versioned.
+
+## DEC-003 — Stable kernel plus configurable station graphs
+
+**Status:** accepted
+
+**Decision:** Keep universal runtime primitives small and express domain behavior through station types, configurations, operator implementations, and evaluators.
+
+**Rejected alternative:** One universal pipeline or exhaustive station taxonomy.
+
+## DEC-004 — Hybrid context acquisition
+
+**Status:** accepted
+
+**Decision:** Ground the actor first, provide a small initial context plan, then allow iterative structured retrieval through governed brokers.
+
+**Rejected alternatives:** Central compiler predicts everything up front; autonomous actor receives unrestricted source access.
+
+## DEC-005 — Four linked graph structures
+
+**Status:** accepted
+
+**Decision:** Maintain distinct world, station, derivation, and control structures.
+
+**Rationale:** They answer different questions and have different lifecycle semantics.
+
+## DEC-006 — Typed relational canonical storage initially
+
+**Status:** accepted
+
+**Decision:** Use relational constraints for canonical persistence and typed edges for semantic relationships; do not require a graph database initially.
+
+**Rationale:** Tenant isolation, revisions, authority, atomicity, and migrations benefit from strong relational enforcement.
+
+## DEC-007 — Explicit epistemic separation
+
+**Status:** accepted
+
+**Decision:** Preserve observed, reported, inferred, assumed, generated, validated, disputed, and superseded states.
+
+**Consequence:** Model output cannot silently become source truth or authoritative policy.
+
+## DEC-008 — Operator family and implementation separation
+
+**Status:** accepted
+
+**Decision:** Reuse abstract operator vocabulary while requiring station-compatible typed implementations.
+
+**Rationale:** Context does not substitute for domain models, tools, or validity limits.
+
+## DEC-009 — Cursor-first software vertical slice
+
+**Status:** accepted
+
+**Decision:** Prove the kernel through the feature-request-to-validated-code workflow.
+
+**Consequence:** Cross-domain libraries, federation, and ontology-wide cockpit work are deferred.
+
+## DEC-010 — Incremental ontology through work
+
+**Status:** accepted
+
+**Decision:** Persist new organizational structure initially as scoped, evidence-backed claims and promote it through governance.
+
+**Rejected alternative:** Require a complete ontology before workflow value.
+
+## DEC-011 — Server-side/repository acceptance
+
+**Status:** accepted
+
+**Decision:** Editor guidance is advisory; durable acceptance is performed by governed server or repository checks.
+
+## DEC-012 — Neutral source/emergence primitive
+
+**Status:** accepted
+
+**Decision:** Preserve claimed spiritual, intuitive, or cultural sources with attribution but use a neutral technical source/emergence representation.
+
+## DEC-013 — Defer deep persistent user-semantic model
+
+**Status:** accepted
+
+**Decision:** For the software MVP, retain only confirmed glossary, decisions, corrections, and explicit preferences needed for the task. Do not make inferred personal cognition a prerequisite.
+
+## DEC-014 — One control plane before federation
+
+**Status:** accepted
+
+**Decision:** Prefer one GAUDI deployment with isolated workspaces, Git/CI boundaries, and adapters. Native federation is justified only by irreducible authority boundaries and is deferred.
+
+## Superseded or corrected propositions
+
+- “Every operator can be universal if context changes” is superseded by DEC-008.
+- “A station completely defines its own reality” is superseded by conditional perception and escalation.
+- “Distributed consciousness” is retained as philosophical source language, not technical architecture.
+- “One graph represents the system” is superseded by DEC-005.

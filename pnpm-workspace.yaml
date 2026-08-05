@@ -3,6 +3,9 @@ packages:
   - packages/adapters/*
   - apps/*
 
+catalog:
+  yaml: 2.8.1
+
 catalogMode: strict
 
 cleanupUnusedCatalogs: true

@@ -2,6 +2,9 @@ schema_version: 1
 project: gaudi
 execution_rule: one_task_per_worker_change
 status_values: [planned, ready, in_progress, blocked, review, done]
+context_ids: [CTX-INDEX, IMP-MANUAL-INDEX, IMP-EXECUTION-PROTOCOL, IMP-STACK, IMP-REPO-LAYOUT, IMP-CROSS-CONTRACTS, IMP-DATA-MODEL, IMP-API-EVENTS, IMP-QUALITY]
+task_packet_template: templates/task-packet.md
+handoff_packet_template: templates/handoff-packet.md
 
 milestones:
   - { id: M0, title: Repository foundation, spec: milestones/M0-foundation.md, depends_on: [] }

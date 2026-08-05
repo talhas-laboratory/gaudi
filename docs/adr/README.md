@@ -1,0 +1,18 @@
+# GAUDI architecture decision records
+
+Architecture decision records explain implementation choices that constrain later tasks. They complement the canonical product and system decisions in [`../../context/decisions/decision-log.md`](../../context/decisions/decision-log.md).
+
+| ADR | Decision | Status |
+|---|---|---|
+| [0001](0001-typescript-modular-monolith.md) | TypeScript modular monolith | Accepted |
+| [0002](0002-json-schema-contracts.md) | JSON-Schema-first boundary contracts | Accepted |
+| [0003](0003-kysely-explicit-migrations.md) | Kysely with explicit SQL migrations | Accepted |
+| [0004](0004-sqlite-first-postgres-target.md) | SQLite-first canonical persistence with PostgreSQL target | Accepted |
+| [0005](0005-command-event-outbox.md) | Revisioned command processing with transactional events and outbox | Accepted |
+
+## Rules
+
+- ADR numbers are never reused.
+- Accepted ADRs are not rewritten to hide a changed decision. Add a superseding ADR and link both records.
+- Every ADR cites the canonical context IDs it implements.
+- Dependency versions are exact implementation baselines, not permanent architectural truth. Version changes require lockfile verification; architecture changes require a new ADR.

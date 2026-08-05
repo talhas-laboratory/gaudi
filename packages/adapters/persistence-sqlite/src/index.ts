@@ -27,3 +27,4 @@ export {
   type SqliteMigrationRunnerOptions,
 } from './migration-runner.js';
 export { SqliteIdentityRepository } from './identity-repository.js';
+export { SqliteWorkspaceRevisionRepository } from './workspace-revision-repository.js';

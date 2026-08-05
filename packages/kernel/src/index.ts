@@ -1,0 +1,17 @@
+export {
+  TenantScopeViolation,
+  type ActorRecord,
+  type AssignRoleInput,
+  type CreateActorInput,
+  type CreateRoleInput,
+  type CreateTenantInput,
+  type CreateWorkspaceInput,
+  type IdentityRepository,
+  type RoleAssignmentId,
+  type RoleAssignmentRecord,
+  type RoleId,
+  type RoleRecord,
+  type TenantRecord,
+  type WorkspaceRecord,
+  type WorkspaceStatus,
+} from './identity.js';

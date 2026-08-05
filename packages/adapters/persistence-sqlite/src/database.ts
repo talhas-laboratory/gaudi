@@ -9,12 +9,62 @@ export interface SchemaVersionRow {
   applied_at: string;
 }
 
+export interface TenantTable {
+  id: string;
+  name: string;
+  status: string;
+  created_at: string;
+}
+
+export interface WorkspaceTable {
+  id: string;
+  tenant_id: string;
+  name: string;
+  status: string;
+  revision: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ActorTable {
+  id: string;
+  tenant_id: string;
+  kind: string;
+  external_ref: string | null;
+  status: string;
+  created_at: string;
+}
+
+export interface RoleTable {
+  id: string;
+  tenant_id: string;
+  name: string;
+  version: number;
+  status: string;
+}
+
+export interface RoleAssignmentTable {
+  id: string;
+  tenant_id: string;
+  workspace_id: string;
+  actor_id: string;
+  role_id: string;
+  valid_from: string;
+  expires_at: string | null;
+  revoked_at: string | null;
+}
+
 /**
  * Tables owned by the persistence adapter itself. Domain tables are added by
  * their owning milestone and are deliberately not hidden in this package.
  */
 export interface SqliteDatabase {
   schema_versions: SchemaVersionRow;
+  tenants: TenantTable;
+  workspaces: WorkspaceTable;
+  actors: ActorTable;
+  roles: RoleTable;
+  role_assignments: RoleAssignmentTable;
 }
 
 export interface SqliteConnectionOptions {

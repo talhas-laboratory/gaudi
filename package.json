@@ -30,6 +30,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.7",
+    "@gaudi/kernel": "workspace:*",
     "@types/node": "24.13.3",
     "@gaudi/persistence-sqlite": "workspace:*",
     "typescript": "7.0.2",

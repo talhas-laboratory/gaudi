@@ -1,0 +1,57 @@
+---
+id: OPS-SQLITE-MIGRATIONS
+title: SQLite migrations and local database operations
+status: accepted
+type: operations
+updated: 2026-08-05
+depends_on: [ADR-0003, ADR-0004, IMP-DATA-MODEL]
+---
+
+# SQLite migrations and local database operations
+
+The local adapter uses better-sqlite3 with Kysely and opens each file-backed connection with
+foreign-key enforcement, WAL mode, and a 5-second busy timeout by default. The adapter does not
+support `:memory:` databases because the first slice must exercise WAL and real file lifecycle
+behavior.
+
+## Commands
+
+From the repository root:
+
+```bash
+pnpm db:migrate -- --database /path/to/gaudi.sqlite
+pnpm db:verify -- --database /path/to/gaudi.sqlite
+```
+
+If no path is supplied, the CLI uses `.gaudi/gaudi.sqlite` (ignored by Git). The migrations directory
+can be overridden with `--migrations PATH` or `GAUDI_SQLITE_MIGRATIONS_PATH`. `GAUDI_DATABASE_PATH`
+overrides the default database path.
+
+`migrate` applies every pending migration. `verify` fails when the database has a pending migration,
+an unknown applied migration, a changed description, or a non-contiguous history. `status` reports
+the current history without requiring it to be current, and `down` rolls back exactly the latest
+applied migration.
+
+## Migration files
+
+SQLite migrations live in [`../../migrations/sqlite/`](../../migrations/sqlite/). Each file is named
+`YYYY_name.sql` and contains all of the following headers:
+
+```sql
+-- task: TASK-M1-001
+-- description: Human-readable immutable description
+-- up
+CREATE TABLE example (id TEXT PRIMARY KEY);
+-- down
+DROP TABLE example;
+```
+
+The runner records the migration ID, description, and canonical UTC application time in
+`schema_versions`. Applied descriptions and ordering are checked on every status/verify call. Never
+edit an applied file; add a later migration for a correction. Up and down sections are executed
+inside one explicit SQLite transaction together with the schema-version record, so a failed step
+does not leave a partial migration.
+
+The initial M1-001 migration adds only an inspection index to the adapter-owned schema-version
+table. Domain tables begin in their owning M1 tasks, preserving the repository's module and
+milestone boundaries.

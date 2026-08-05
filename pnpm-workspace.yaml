@@ -12,6 +12,9 @@ cleanupUnusedCatalogs: true
 
 linkWorkspacePackages: false
 
+minimumReleaseAgeExclude:
+  - better-sqlite3@13.0.3
+
 preferWorkspacePackages: false
 
 saveWorkspaceProtocol: rolling

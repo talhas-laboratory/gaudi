@@ -1,0 +1,89 @@
+import BetterSqlite3 from 'better-sqlite3';
+import { Kysely, SqliteDialect } from 'kysely';
+
+export const DEFAULT_BUSY_TIMEOUT_MS = 5_000;
+
+export interface SchemaVersionRow {
+  version: string;
+  description: string;
+  applied_at: string;
+}
+
+/**
+ * Tables owned by the persistence adapter itself. Domain tables are added by
+ * their owning milestone and are deliberately not hidden in this package.
+ */
+export interface SqliteDatabase {
+  schema_versions: SchemaVersionRow;
+}
+
+export interface SqliteConnectionOptions {
+  readonly filename: string;
+  readonly busyTimeoutMs?: number;
+}
+
+export interface SqlitePragmas {
+  readonly foreignKeys: boolean;
+  readonly journalMode: string;
+  readonly busyTimeoutMs: number;
+}
+
+export interface SqliteConnection {
+  readonly db: Kysely<SqliteDatabase>;
+  readonly pragmas: SqlitePragmas;
+  close(): Promise<void>;
+}
+
+function validateOptions(options: SqliteConnectionOptions): number {
+  if (options.filename.length === 0) {
+    throw new TypeError('SQLite filename must not be empty');
+  }
+  const busyTimeoutMs = options.busyTimeoutMs ?? DEFAULT_BUSY_TIMEOUT_MS;
+  if (!Number.isSafeInteger(busyTimeoutMs) || busyTimeoutMs < 0) {
+    throw new RangeError('SQLite busy timeout must be a non-negative safe integer');
+  }
+  if (options.filename === ':memory:') {
+    throw new TypeError('SQLite WAL mode requires a file-backed database, not :memory:');
+  }
+  return busyTimeoutMs;
+}
+
+export function createSqliteConnection(options: SqliteConnectionOptions): SqliteConnection {
+  const busyTimeoutMs = validateOptions(options);
+  const nativeDatabase = new BetterSqlite3(options.filename);
+
+  try {
+    nativeDatabase.pragma('foreign_keys = ON');
+    const journalMode = String(nativeDatabase.pragma('journal_mode = WAL', { simple: true }));
+    nativeDatabase.pragma(`busy_timeout = ${busyTimeoutMs}`);
+
+    const pragmas: SqlitePragmas = {
+      foreignKeys: Number(nativeDatabase.pragma('foreign_keys', { simple: true })) === 1,
+      journalMode: journalMode.toLowerCase(),
+      busyTimeoutMs: Number(nativeDatabase.pragma('busy_timeout', { simple: true })),
+    };
+    if (!pragmas.foreignKeys) {
+      throw new Error('SQLite foreign-key enforcement could not be enabled');
+    }
+    if (pragmas.journalMode !== 'wal') {
+      throw new Error(`SQLite WAL mode could not be enabled; database reported ${journalMode}`);
+    }
+
+    const db = new Kysely<SqliteDatabase>({
+      dialect: new SqliteDialect({ database: nativeDatabase }),
+    });
+    let closed = false;
+    return {
+      db,
+      pragmas,
+      async close(): Promise<void> {
+        if (closed) return;
+        closed = true;
+        await db.destroy();
+      },
+    };
+  } catch (error) {
+    nativeDatabase.close();
+    throw error;
+  }
+}

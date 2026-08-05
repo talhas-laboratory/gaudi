@@ -1,3 +1,13 @@
+import { Value } from '@sinclair/typebox/value';
+import type { Static, TSchema } from '@sinclair/typebox';
+
+export function checkSchema<TSchemaType extends TSchema>(
+  schema: TSchemaType,
+  value: unknown,
+): value is Static<TSchemaType> {
+  return Value.Check(schema, value);
+}
+
 export {
   ActorIdSchema,
   CommandIdSchema,

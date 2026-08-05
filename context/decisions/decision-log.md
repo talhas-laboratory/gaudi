@@ -137,6 +137,21 @@ Each decision records the current accepted direction. Implementation-specific de
 
 **Reconsider when:** measured scaling, deployment, or language/tooling constraints demonstrate a concrete limitation.
 
+## DEC-017 — Tenant-scoped identity constraints
+
+**Status:** accepted for M1 implementation
+
+**Decision:** Store the first identity/scope records in one SQLite schema with explicit tenant IDs,
+composite tenant-owned foreign keys, and repository methods that require tenant scope. Keep only the
+workspace lifecycle statuses fixed initially; tenant, actor, and role statuses remain non-empty
+scoped values until their transitions are specified.
+
+**Rationale:** Relational constraints must enforce tenant isolation even when an application caller is
+incorrect or malicious, while premature status taxonomies would silently resolve governance questions
+that the current corpus leaves open.
+
+**Implementation record:** `ADR-0006` and `TASK-M1-002`.
+
 ## Superseded or corrected propositions
 
 - “Every operator can be universal if context changes” is superseded by DEC-008.

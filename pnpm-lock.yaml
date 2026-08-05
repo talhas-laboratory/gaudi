@@ -17,6 +17,9 @@ importers:
       '@biomejs/biome':
         specifier: 2.5.7
         version: 2.5.7
+      '@gaudi/kernel':
+        specifier: workspace:*
+        version: link:packages/kernel
       '@gaudi/persistence-sqlite':
         specifier: workspace:*
         version: link:packages/adapters/persistence-sqlite
@@ -35,6 +38,12 @@ importers:
 
   packages/adapters/persistence-sqlite:
     dependencies:
+      '@gaudi/contracts':
+        specifier: workspace:*
+        version: link:../../contracts
+      '@gaudi/kernel':
+        specifier: workspace:*
+        version: link:../../kernel
       better-sqlite3:
         specifier: 13.0.3
         version: 13.0.3
@@ -51,6 +60,12 @@ importers:
       '@sinclair/typebox':
         specifier: 0.34.52
         version: 0.34.52
+
+  packages/kernel:
+    dependencies:
+      '@gaudi/contracts':
+        specifier: workspace:*
+        version: link:../contracts
 
   packages/testkit:
     dependencies:

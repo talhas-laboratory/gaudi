@@ -1,11 +1,16 @@
 export {
   DEFAULT_BUSY_TIMEOUT_MS,
   createSqliteConnection,
+  type ActorTable,
+  type RoleAssignmentTable,
+  type RoleTable,
   type SchemaVersionRow,
   type SqliteConnection,
   type SqliteConnectionOptions,
   type SqliteDatabase,
   type SqlitePragmas,
+  type TenantTable,
+  type WorkspaceTable,
 } from './database.js';
 export {
   MigrationError,
@@ -16,3 +21,4 @@ export {
   type SqliteMigration,
   type SqliteMigrationRunnerOptions,
 } from './migration-runner.js';
+export { SqliteIdentityRepository } from './identity-repository.js';

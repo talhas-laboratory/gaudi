@@ -55,3 +55,10 @@ does not leave a partial migration.
 The initial M1-001 migration adds only an inspection index to the adapter-owned schema-version
 table. Domain tables begin in their owning M1 tasks, preserving the repository's module and
 milestone boundaries.
+
+`0002_identity-scope.sql` adds the first tenant-owned records: tenants, workspaces, actors, roles,
+and role assignments. Every scoped child uses composite tenant foreign keys. The public
+`SqliteIdentityRepository` requires a tenant ID on scoped reads and writes; a mismatched read returns
+no record and a mismatched assignment raises `TENANT_SCOPE_VIOLATION`. Tenant, actor, and role status
+strings remain non-empty but extensible; only the workspace lifecycle is constrained until a later
+governance task specifies the other state machines.

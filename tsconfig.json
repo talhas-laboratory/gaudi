@@ -4,6 +4,7 @@
   "references": [
     { "path": "./packages/contracts" },
     { "path": "./packages/testkit" },
+    { "path": "./packages/kernel" },
     { "path": "./packages/adapters/persistence-sqlite" }
   ]
 }

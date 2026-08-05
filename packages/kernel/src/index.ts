@@ -21,3 +21,4 @@ export * from './delegation.js';
 export * from './authorization.js';
 export * from './approval.js';
 export * from './policy.js';
+export * from './outbox.js';

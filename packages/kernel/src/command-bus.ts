@@ -15,6 +15,9 @@ import {
   type UtcTimestamp,
   type WorkspaceId,
 } from '@gaudi/contracts';
+import type { OutboxMessageDraft } from './outbox.js';
+
+export type { OutboxMessageDraft } from './outbox.js';
 
 export const COMMAND_MIDDLEWARE_ORDER = [
   'parse',
@@ -85,6 +88,8 @@ export interface CommandScope {
   readonly idempotencyKey: IdempotencyKey;
 }
 
+export type CommandTransactionScope = Pick<CommandScope, 'tenantId' | 'workspaceId'>;
+
 export interface CommandAuthenticator {
   authenticate(command: CommandEnvelope<unknown>): Promise<AuthenticatedPrincipal>;
 }
@@ -108,16 +113,6 @@ export interface CommandReceiptReader {
   find(scope: CommandScope): Promise<CommandReceipt | null>;
 }
 
-export interface OutboxMessageDraft {
-  readonly id: GaudiId;
-  readonly tenantId: TenantId;
-  readonly workspaceId: WorkspaceId;
-  readonly eventId: GaudiId;
-  readonly topic: string;
-  readonly payload: unknown;
-  readonly dedupeKey: string;
-}
-
 export interface CommandTransaction {
   recordReceipt(receipt: CommandReceipt): Promise<void>;
   appendEvent(event: EventEnvelope<unknown>): Promise<void>;
@@ -125,7 +120,10 @@ export interface CommandTransaction {
 }
 
 export interface CommandTransactionManager {
-  run<TResult>(work: (transaction: CommandTransaction) => Promise<TResult>): Promise<TResult>;
+  run<TResult>(
+    work: (transaction: CommandTransaction) => Promise<TResult>,
+    scope?: CommandTransactionScope,
+  ): Promise<TResult>;
 }
 
 export interface CommandClock {
@@ -281,45 +279,51 @@ export class CommandBus {
     await this.#options.revisionChecker.check(command, principal);
 
     this.#observe('transaction');
-    return this.#options.transactionManager.run(async (transaction) => {
-      this.#observe('handler');
-      const definition = this.#options.registry.resolve(command.commandType);
-      if (!definition) {
-        throw new CommandValidationError(`Unknown command type: ${command.commandType}`);
-      }
-      const handled = await definition.handle({ command, principal });
+    return this.#options.transactionManager.run(
+      async (transaction) => {
+        this.#observe('handler');
+        const definition = this.#options.registry.resolve(command.commandType);
+        if (!definition) {
+          throw new CommandValidationError(`Unknown command type: ${command.commandType}`);
+        }
+        const handled = await definition.handle({ command, principal });
 
-      this.#observe('events/outbox');
-      for (const event of handled.events ?? []) await transaction.appendEvent(event);
-      for (const message of handled.outbox ?? []) await transaction.enqueueOutbox(message);
+        this.#observe('events/outbox');
+        for (const event of handled.events ?? []) await transaction.appendEvent(event);
+        for (const message of handled.outbox ?? []) await transaction.enqueueOutbox(message);
 
-      this.#observe('result');
-      const result: CommandExecutionResult<unknown> = {
-        status: 'committed',
-        commandId: command.commandId,
-        commandType: command.commandType,
+        this.#observe('result');
+        const result: CommandExecutionResult<unknown> = {
+          status: 'committed',
+          commandId: command.commandId,
+          commandType: command.commandType,
+          tenantId: command.tenantId,
+          workspaceId: command.workspaceId,
+          actorId: command.actorId,
+          correlationId: command.correlationId,
+          causationId: command.causationId ?? null,
+          target: handled.target ?? null,
+          committedAt: this.#options.clock.now(),
+          data: handled.data,
+        };
+        await transaction.recordReceipt({
+          id: command.commandId,
+          tenantId: command.tenantId,
+          workspaceId: command.workspaceId,
+          idempotencyKey: command.idempotencyKey,
+          commandType: command.commandType,
+          payloadHash,
+          result,
+          status: 'committed',
+          createdAt: result.committedAt,
+        });
+        return result as CommandExecutionResult<TResult>;
+      },
+      {
         tenantId: command.tenantId,
         workspaceId: command.workspaceId,
-        actorId: command.actorId,
-        correlationId: command.correlationId,
-        causationId: command.causationId ?? null,
-        target: handled.target ?? null,
-        committedAt: this.#options.clock.now(),
-        data: handled.data,
-      };
-      await transaction.recordReceipt({
-        id: command.commandId,
-        tenantId: command.tenantId,
-        workspaceId: command.workspaceId,
-        idempotencyKey: command.idempotencyKey,
-        commandType: command.commandType,
-        payloadHash,
-        result,
-        status: 'committed',
-        createdAt: result.committedAt,
-      });
-      return result as CommandExecutionResult<TResult>;
-    });
+      },
+    );
   }
 
   #parse(rawCommand: unknown): CommandEnvelope<unknown> {

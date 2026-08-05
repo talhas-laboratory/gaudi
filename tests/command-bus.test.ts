@@ -63,6 +63,13 @@ async function createCommandFixture(): Promise<{
     status: 'active',
     createdAt: timestamp,
   });
+  await identity.createActor(tenantId, {
+    id: actorId,
+    kind: 'human',
+    externalRef: null,
+    status: 'active',
+    createdAt: timestamp,
+  });
 
   const receipts = new SqliteCommandReceiptStore(connection.db);
   let handlerCalls = 0;
@@ -288,15 +295,23 @@ describe('command bus', () => {
     }
   });
 
-  it('rolls back the receipt when an unsupported event/outbox write is requested', async () => {
+  it('persists a domain event atomically with its command receipt', async () => {
     const fixture = await createCommandFixture();
     try {
-      await expect(fixture.bus({ withEvent: true }).execute(command())).rejects.toMatchObject({
-        code: 'CAPABILITY_UNAVAILABLE',
+      await expect(fixture.bus({ withEvent: true }).execute(command())).resolves.toMatchObject({
+        status: 'committed',
       });
       await expect(
         fixture.receipts.find({ tenantId, workspaceId, idempotencyKey: 'ping-1' }),
-      ).resolves.toBeNull();
+      ).resolves.toMatchObject({ status: 'committed' });
+      await expect(
+        fixture.db
+          .selectFrom('domain_events')
+          .selectAll()
+          .where('tenant_id', '=', tenantId)
+          .where('workspace_id', '=', workspaceId)
+          .execute(),
+      ).resolves.toHaveLength(1);
     } finally {
       await fixture.close();
     }

@@ -34,7 +34,7 @@ tasks:
   - { id: TASK-M1-005, milestone: M1, title: Role and delegation evaluator, depends_on: [TASK-M1-002, TASK-M1-003], status: planned }
   - { id: TASK-M1-006, milestone: M1, title: Approval service, depends_on: [TASK-M1-004, TASK-M1-005], status: planned }
   - { id: TASK-M1-007, milestone: M1, title: Policy registry and snapshots, depends_on: [TASK-M1-005], status: planned }
-  - { id: TASK-M1-008, milestone: M1, title: Domain events and outbox, depends_on: [TASK-M1-003, TASK-M1-004], status: planned }
+  - { id: TASK-M1-008, milestone: M1, title: Domain events and outbox, depends_on: [TASK-M1-003, TASK-M1-004], status: done }
   - { id: TASK-M1-009, milestone: M1, title: Kernel evaluators, depends_on: [TASK-M1-006, TASK-M1-007], status: planned }
   - { id: TASK-M1-010, milestone: M1, title: Kernel API and CLI, depends_on: [TASK-M1-008, TASK-M1-009], status: planned }
   - { id: TASK-M1-011, milestone: M1, title: Audit reconstruction, depends_on: [TASK-M1-008, TASK-M1-010], status: planned }

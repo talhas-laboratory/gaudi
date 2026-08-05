@@ -82,10 +82,23 @@ idempotency key. Repeating the same `(tenant, workspace, idempotency key)` with 
 type and payload returns the stored result without invoking the handler. Reusing the key for a
 different payload returns `IDEMPOTENCY_CONFLICT`.
 
-The SQLite transaction wrapper persists receipts atomically. Event and outbox writes are explicit
-transaction ports, but this task's adapter does not yet implement their tables; requesting either
-capability fails with `CAPABILITY_UNAVAILABLE` and rolls the transaction back. `TASK-M1-008` owns
-their durable implementation.
+The SQLite transaction wrapper persists receipts, domain events, and outbox messages atomically.
+Event envelopes are stored as immutable past-tense facts with their aggregate revision, actor,
+correlation ID, causation ID, and canonical JSON payload. The transaction scope passed by the command
+bus is checked before insertion, and composite foreign keys reject cross-tenant workspaces or actors.
+An outbox draft must reference an event in the same workspace. A repeated scoped dedupe key with the
+same event/topic/payload is a no-op; a conflicting message is rejected with `CONFLICTED`.
+
+`0007_events-outbox.sql` adds the `pending -> leased -> delivered` state machine, retry return to
+`pending`, and `dead_letter` terminal state. `SqliteEventOutboxRepository.leaseNext` first returns
+expired leases to `pending`, then claims the earliest available message for an owner and increments
+its attempt count. Heartbeats and completion require the current owner and an unexpired lease.
+`OutboxWorker` accepts an injected clock and bounded exponential retry policy, so retry availability
+is deterministic in tests. At the configured attempt threshold, the original outbox message is
+marked `dead_letter` and a dead-letter row preserves the message, event, correlation/causation chain,
+and final error. Delivery is deliberately at least once; a delivered row is not leased again, while
+consumer-side idempotency remains required for process-loss windows. SQLite triggers reject illegal
+outbox state transitions and mutation of an outbox message's identity, topic, payload, or dedupe key.
 
 ## Revisioned workspace updates
 

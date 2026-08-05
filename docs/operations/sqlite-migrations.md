@@ -86,3 +86,12 @@ The SQLite transaction wrapper persists receipts atomically. Event and outbox wr
 transaction ports, but this task's adapter does not yet implement their tables; requesting either
 capability fails with `CAPABILITY_UNAVAILABLE` and rolls the transaction back. `TASK-M1-008` owns
 their durable implementation.
+
+## Revisioned workspace updates
+
+`SqliteWorkspaceRevisionRepository` is an explicit scoped repository, not a generic ORM base. Its
+rename operation performs one SQLite `UPDATE` constrained by `(tenant_id, id, revision)` and
+increments the revision in the same statement. A successful update from revision `N` returns `N+1`;
+an outdated expected revision returns `STALE_REVISION` with expected/actual values and performs no
+write. A missing or cross-tenant workspace returns `NOT_FOUND`. Workspace status is deliberately not
+changed by this helper; lifecycle transition policy belongs to later governance commands.

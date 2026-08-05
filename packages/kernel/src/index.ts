@@ -16,3 +16,4 @@ export {
   type WorkspaceStatus,
 } from './identity.js';
 export * from './command-bus.js';
+export * from './revision.js';

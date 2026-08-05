@@ -96,6 +96,49 @@ export interface ApprovalTable {
   updated_at: string;
 }
 
+export interface PolicyDefinitionTable {
+  id: string;
+  tenant_id: string;
+  scope_type: string;
+  scope_id: string;
+  policy_type: string;
+  version: number;
+  body_json: string;
+  content_hash: string;
+  status: string;
+  created_at: string;
+}
+
+export interface PolicySnapshotTable {
+  id: string;
+  tenant_id: string;
+  workspace_id: string;
+  assembled_at: string;
+  content_hash: string;
+}
+
+export interface PolicySnapshotItemTable {
+  snapshot_id: string;
+  policy_definition_id: string;
+  policy_type: string;
+  precedence: number;
+  override_id: string | null;
+}
+
+export interface PolicyOverrideTable {
+  id: string;
+  tenant_id: string;
+  workspace_id: string;
+  policy_type: string;
+  broader_definition_id: string;
+  narrower_definition_id: string;
+  approver_actor_id: string;
+  rationale: string;
+  expires_at: string;
+  evidence_artifact_id: string | null;
+  created_at: string;
+}
+
 /**
  * Tables owned by the persistence adapter itself. Domain tables are added by
  * their owning milestone and are deliberately not hidden in this package.
@@ -110,6 +153,10 @@ export interface SqliteDatabase {
   command_receipts: CommandReceiptTable;
   delegation_grants: DelegationGrantTable;
   approvals: ApprovalTable;
+  policy_definitions: PolicyDefinitionTable;
+  policy_snapshots: PolicySnapshotTable;
+  policy_snapshot_items: PolicySnapshotItemTable;
+  policy_overrides: PolicyOverrideTable;
 }
 
 export interface SqliteConnectionOptions {

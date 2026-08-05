@@ -11,6 +11,7 @@ Architecture decision records explain implementation choices that constrain late
 | [0005](0005-command-event-outbox.md) | Revisioned command processing with transactional events and outbox | Accepted |
 | [0006](0006-tenant-scoped-identity-constraints.md) | Tenant-scoped identity and workspace constraints | Accepted |
 | [0007](0007-bounded-role-delegation-evaluator.md) | Bounded role and delegation evaluator | Accepted |
+| [0008](0008-bounded-policy-registry-and-snapshots.md) | Bounded policy registry and immutable snapshots | Accepted |
 
 ## Rules
 

@@ -5,6 +5,10 @@ export {
   type ActorTable,
   type CommandReceiptTable,
   type DelegationGrantTable,
+  type PolicyDefinitionTable,
+  type PolicyOverrideTable,
+  type PolicySnapshotItemTable,
+  type PolicySnapshotTable,
   type RoleAssignmentTable,
   type RoleTable,
   type SchemaVersionRow,
@@ -32,3 +36,4 @@ export { SqliteIdentityRepository } from './identity-repository.js';
 export { SqliteDelegationGrantRepository } from './delegation-repository.js';
 export { SqliteWorkspaceRevisionRepository } from './workspace-revision-repository.js';
 export { SqliteApprovalRepository } from './approval-repository.js';
+export { SqlitePolicyRepository } from './policy-repository.js';

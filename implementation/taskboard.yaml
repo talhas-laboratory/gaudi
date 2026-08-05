@@ -1,0 +1,136 @@
+schema_version: 1
+project: gaudi
+execution_rule: one_task_per_worker_change
+status_values: [planned, ready, in_progress, blocked, review, done]
+
+milestones:
+  - { id: M0, title: Repository foundation, spec: milestones/M0-foundation.md, depends_on: [] }
+  - { id: M1, title: Durable governance kernel, spec: milestones/M1-governance-kernel.md, depends_on: [M0] }
+  - { id: M2, title: Workspace genesis, spec: milestones/M2-workspace-genesis.md, depends_on: [M1] }
+  - { id: M3, title: Context and mission compiler, spec: milestones/M3-context-mission-compiler.md, depends_on: [M2] }
+  - { id: M4, title: Requirements tests and gates, spec: milestones/M4-requirements-tests-gates.md, depends_on: [M3] }
+  - { id: M5, title: Controlled execution, spec: milestones/M5-controlled-execution.md, depends_on: [M4] }
+  - { id: M6, title: Evidence and completion, spec: milestones/M6-evidence-completion.md, depends_on: [M5] }
+  - { id: M7, title: Review and revision, spec: milestones/M7-review-revision.md, depends_on: [M6] }
+  - { id: M8, title: Verification operations and integrations, spec: milestones/M8-verification-operations-integrations.md, depends_on: [M7] }
+
+tasks:
+  - { id: TASK-M0-001, milestone: M0, title: Record technical ADRs, depends_on: [], status: planned }
+  - { id: TASK-M0-002, milestone: M0, title: Scaffold workspace, depends_on: [TASK-M0-001], status: planned }
+  - { id: TASK-M0-003, milestone: M0, title: Create contracts seed, depends_on: [TASK-M0-002], status: planned }
+  - { id: TASK-M0-004, milestone: M0, title: Create test infrastructure, depends_on: [TASK-M0-003], status: planned }
+  - { id: TASK-M0-005, milestone: M0, title: Create architecture enforcement, depends_on: [TASK-M0-002], status: planned }
+  - { id: TASK-M0-006, milestone: M0, title: Encode reference fixture, depends_on: [TASK-M0-003], status: planned }
+  - { id: TASK-M0-007, milestone: M0, title: Create CI skeleton, depends_on: [TASK-M0-004, TASK-M0-005], status: planned }
+  - { id: TASK-M0-008, milestone: M0, title: Validate taskboard and manual, depends_on: [TASK-M0-003], status: planned }
+
+  - { id: TASK-M1-001, milestone: M1, title: Database and migration runner, depends_on: [TASK-M0-007], status: planned }
+  - { id: TASK-M1-002, milestone: M1, title: Identity and scope schema, depends_on: [TASK-M1-001], status: planned }
+  - { id: TASK-M1-003, milestone: M1, title: Command bus, depends_on: [TASK-M1-002], status: planned }
+  - { id: TASK-M1-004, milestone: M1, title: Revisioned aggregate helper, depends_on: [TASK-M1-003], status: planned }
+  - { id: TASK-M1-005, milestone: M1, title: Role and delegation evaluator, depends_on: [TASK-M1-002, TASK-M1-003], status: planned }
+  - { id: TASK-M1-006, milestone: M1, title: Approval service, depends_on: [TASK-M1-004, TASK-M1-005], status: planned }
+  - { id: TASK-M1-007, milestone: M1, title: Policy registry and snapshots, depends_on: [TASK-M1-005], status: planned }
+  - { id: TASK-M1-008, milestone: M1, title: Domain events and outbox, depends_on: [TASK-M1-003, TASK-M1-004], status: planned }
+  - { id: TASK-M1-009, milestone: M1, title: Kernel evaluators, depends_on: [TASK-M1-006, TASK-M1-007], status: planned }
+  - { id: TASK-M1-010, milestone: M1, title: Kernel API and CLI, depends_on: [TASK-M1-008, TASK-M1-009], status: planned }
+  - { id: TASK-M1-011, milestone: M1, title: Audit reconstruction, depends_on: [TASK-M1-008, TASK-M1-010], status: planned }
+  - { id: TASK-M1-012, milestone: M1, title: Recovery and adversarial suite, depends_on: [TASK-M1-011], status: planned }
+
+  - { id: TASK-M2-001, milestone: M2, title: Artifact store, depends_on: [TASK-M1-012], status: planned }
+  - { id: TASK-M2-002, milestone: M2, title: Source registry, depends_on: [TASK-M2-001], status: planned }
+  - { id: TASK-M2-003, milestone: M2, title: World model records, depends_on: [TASK-M2-002], status: planned }
+  - { id: TASK-M2-004, milestone: M2, title: Claim commands, depends_on: [TASK-M2-003], status: planned }
+  - { id: TASK-M2-005, milestone: M2, title: Git source adapter, depends_on: [TASK-M2-001, TASK-M2-002], status: planned }
+  - { id: TASK-M2-006, milestone: M2, title: TypeScript repository indexer, depends_on: [TASK-M2-005], status: planned }
+  - { id: TASK-M2-007, milestone: M2, title: Generic fallback indexer, depends_on: [TASK-M2-005], status: planned }
+  - { id: TASK-M2-008, milestone: M2, title: Workspace model assembler, depends_on: [TASK-M2-004, TASK-M2-006, TASK-M2-007], status: planned }
+  - { id: TASK-M2-009, milestone: M2, title: Workspace model acceptance, depends_on: [TASK-M2-008], status: planned }
+  - { id: TASK-M2-010, milestone: M2, title: Workspace query API, depends_on: [TASK-M2-009], status: planned }
+  - { id: TASK-M2-011, milestone: M2, title: Incremental refresh and staleness, depends_on: [TASK-M2-009, TASK-M2-010], status: planned }
+  - { id: TASK-M2-012, milestone: M2, title: Reference workspace fixture, depends_on: [TASK-M2-011], status: planned }
+
+  - { id: TASK-M3-001, milestone: M3, title: Task intake and position records, depends_on: [TASK-M2-012], status: planned }
+  - { id: TASK-M3-002, milestone: M3, title: Station registry, depends_on: [TASK-M3-001], status: planned }
+  - { id: TASK-M3-003, milestone: M3, title: Station runtime seed, depends_on: [TASK-M3-002], status: planned }
+  - { id: TASK-M3-004, milestone: M3, title: Information needs engine, depends_on: [TASK-M3-003], status: planned }
+  - { id: TASK-M3-005, milestone: M3, title: Context candidate retriever, depends_on: [TASK-M3-004, TASK-M2-010], status: planned }
+  - { id: TASK-M3-006, milestone: M3, title: Context plan compiler, depends_on: [TASK-M3-005], status: planned }
+  - { id: TASK-M3-007, milestone: M3, title: Substrate mapping registry, depends_on: [TASK-M3-004], status: planned }
+  - { id: TASK-M3-008, milestone: M3, title: Derivation graph writer, depends_on: [TASK-M3-006, TASK-M3-007], status: planned }
+  - { id: TASK-M3-009, milestone: M3, title: Intelligence runtime interface and stub, depends_on: [TASK-M3-006], status: planned }
+  - { id: TASK-M3-010, milestone: M3, title: Request interpretation station, depends_on: [TASK-M3-008, TASK-M3-009], status: planned }
+  - { id: TASK-M3-011, milestone: M3, title: Feature intent station, depends_on: [TASK-M3-010], status: planned }
+  - { id: TASK-M3-012, milestone: M3, title: Codebase impact station, depends_on: [TASK-M3-011, TASK-M2-012], status: planned }
+  - { id: TASK-M3-013, milestone: M3, title: Role packet compiler, depends_on: [TASK-M3-011, TASK-M3-012], status: planned }
+  - { id: TASK-M3-014, milestone: M3, title: Mission proposal assembler, depends_on: [TASK-M3-013], status: planned }
+  - { id: TASK-M3-015, milestone: M3, title: Readiness and adversarial suite, depends_on: [TASK-M3-014], status: planned }
+
+  - { id: TASK-M4-001, milestone: M4, title: Requirement schemas and persistence, depends_on: [TASK-M3-015], status: planned }
+  - { id: TASK-M4-002, milestone: M4, title: Requirement derivation service, depends_on: [TASK-M4-001], status: planned }
+  - { id: TASK-M4-003, milestone: M4, title: Requirement contradiction and coverage evaluator, depends_on: [TASK-M4-002], status: planned }
+  - { id: TASK-M4-004, milestone: M4, title: Test plan schemas and persistence, depends_on: [TASK-M4-001], status: planned }
+  - { id: TASK-M4-005, milestone: M4, title: Intent to test derivation, depends_on: [TASK-M4-002, TASK-M4-004], status: planned }
+  - { id: TASK-M4-006, milestone: M4, title: Test adequacy evaluator, depends_on: [TASK-M4-003, TASK-M4-005], status: planned }
+  - { id: TASK-M4-007, milestone: M4, title: Gate registry and runtime, depends_on: [TASK-M1-009, TASK-M4-003], status: planned }
+  - { id: TASK-M4-008, milestone: M4, title: Capability requirement compiler, depends_on: [TASK-M4-002, TASK-M4-007], status: planned }
+  - { id: TASK-M4-009, milestone: M4, title: Mission revision assembler, depends_on: [TASK-M4-006, TASK-M4-008], status: planned }
+  - { id: TASK-M4-010, milestone: M4, title: Accept mission command and evaluator, depends_on: [TASK-M4-009], status: planned }
+  - { id: TASK-M4-011, milestone: M4, title: Revision and invalidation, depends_on: [TASK-M4-010], status: planned }
+  - { id: TASK-M4-012, milestone: M4, title: Reference mission fixture, depends_on: [TASK-M4-011], status: planned }
+
+  - { id: TASK-M5-001, milestone: M5, title: Execution adapter contract, depends_on: [TASK-M4-012], status: planned }
+  - { id: TASK-M5-002, milestone: M5, title: Local isolated worktree adapter, depends_on: [TASK-M5-001], status: planned }
+  - { id: TASK-M5-003, milestone: M5, title: Environment preparation, depends_on: [TASK-M5-002], status: planned }
+  - { id: TASK-M5-004, milestone: M5, title: Start run command and evaluator, depends_on: [TASK-M5-001, TASK-M5-003], status: planned }
+  - { id: TASK-M5-005, milestone: M5, title: Run persistence and state transitions, depends_on: [TASK-M5-004], status: planned }
+  - { id: TASK-M5-006, milestone: M5, title: Trace ingestion, depends_on: [TASK-M5-005], status: planned }
+  - { id: TASK-M5-007, milestone: M5, title: Budget enforcement, depends_on: [TASK-M5-005, TASK-M5-006], status: planned }
+  - { id: TASK-M5-008, milestone: M5, title: Permission and tool broker, depends_on: [TASK-M5-004, TASK-M5-006], status: planned }
+  - { id: TASK-M5-009, milestone: M5, title: Deterministic execution stub, depends_on: [TASK-M5-006, TASK-M5-007, TASK-M5-008], status: planned }
+  - { id: TASK-M5-010, milestone: M5, title: Agent process adapter, depends_on: [TASK-M5-009], status: planned }
+  - { id: TASK-M5-011, milestone: M5, title: Interruption and recovery, depends_on: [TASK-M5-009], status: planned }
+  - { id: TASK-M5-012, milestone: M5, title: Execution API and CLI, depends_on: [TASK-M5-010, TASK-M5-011], status: planned }
+
+  - { id: TASK-M6-001, milestone: M6, title: Evidence schemas and store, depends_on: [TASK-M5-012], status: planned }
+  - { id: TASK-M6-002, milestone: M6, title: Trace consistency evaluator, depends_on: [TASK-M6-001], status: planned }
+  - { id: TASK-M6-003, milestone: M6, title: Patch and change inventory, depends_on: [TASK-M6-001], status: planned }
+  - { id: TASK-M6-004, milestone: M6, title: Completion claim schema, depends_on: [TASK-M6-001], status: planned }
+  - { id: TASK-M6-005, milestone: M6, title: Evidence collector, depends_on: [TASK-M6-002, TASK-M6-003, TASK-M6-004], status: planned }
+  - { id: TASK-M6-006, milestone: M6, title: Requirement and test coverage mapper, depends_on: [TASK-M6-005], status: planned }
+  - { id: TASK-M6-007, milestone: M6, title: Impact and diff consistency evaluator, depends_on: [TASK-M6-003, TASK-M6-006], status: planned }
+  - { id: TASK-M6-008, milestone: M6, title: Candidate assembler, depends_on: [TASK-M6-005, TASK-M6-006, TASK-M6-007], status: planned }
+  - { id: TASK-M6-009, milestone: M6, title: Completion readiness evaluator, depends_on: [TASK-M6-008], status: planned }
+  - { id: TASK-M6-010, milestone: M6, title: Candidate API and CLI, depends_on: [TASK-M6-009], status: planned }
+  - { id: TASK-M6-011, milestone: M6, title: Adversarial candidate fixtures, depends_on: [TASK-M6-010], status: planned }
+
+  - { id: TASK-M7-001, milestone: M7, title: Candidate revision model, depends_on: [TASK-M6-011], status: planned }
+  - { id: TASK-M7-002, milestone: M7, title: Review round state machine, depends_on: [TASK-M7-001], status: planned }
+  - { id: TASK-M7-003, milestone: M7, title: Reviewer assignment and authority, depends_on: [TASK-M7-002], status: planned }
+  - { id: TASK-M7-004, milestone: M7, title: Review packet compiler, depends_on: [TASK-M7-003, TASK-M3-013], status: planned }
+  - { id: TASK-M7-005, milestone: M7, title: Finding service, depends_on: [TASK-M7-004], status: planned }
+  - { id: TASK-M7-006, milestone: M7, title: Finding response service, depends_on: [TASK-M7-005], status: planned }
+  - { id: TASK-M7-007, milestone: M7, title: Revision execution path, depends_on: [TASK-M7-006, TASK-M5-012, TASK-M6-010], status: planned }
+  - { id: TASK-M7-008, milestone: M7, title: Re-review mapping, depends_on: [TASK-M7-007], status: planned }
+  - { id: TASK-M7-009, milestone: M7, title: Independent first review, depends_on: [TASK-M7-005], status: planned }
+  - { id: TASK-M7-010, milestone: M7, title: Review decision service, depends_on: [TASK-M7-008, TASK-M7-009], status: planned }
+  - { id: TASK-M7-011, milestone: M7, title: Escalation policy, depends_on: [TASK-M7-006, TASK-M7-010], status: planned }
+  - { id: TASK-M7-012, milestone: M7, title: Review API CLI and provider neutral model, depends_on: [TASK-M7-010, TASK-M7-011], status: planned }
+  - { id: TASK-M7-013, milestone: M7, title: Adversarial review fixtures, depends_on: [TASK-M7-012], status: planned }
+
+  - { id: TASK-M8-001, milestone: M8, title: Verification adapter contract, depends_on: [TASK-M7-013], status: planned }
+  - { id: TASK-M8-002, milestone: M8, title: Local independent verifier, depends_on: [TASK-M8-001], status: planned }
+  - { id: TASK-M8-003, milestone: M8, title: Verification run state, depends_on: [TASK-M8-002], status: planned }
+  - { id: TASK-M8-004, milestone: M8, title: Verification result normalizer, depends_on: [TASK-M8-003], status: planned }
+  - { id: TASK-M8-005, milestone: M8, title: Gate evaluation engine, depends_on: [TASK-M8-004, TASK-M4-007], status: planned }
+  - { id: TASK-M8-006, milestone: M8, title: Acceptance decision service, depends_on: [TASK-M8-005, TASK-M7-010], status: planned }
+  - { id: TASK-M8-007, milestone: M8, title: Invalidation after acceptance, depends_on: [TASK-M8-006], status: planned }
+  - { id: TASK-M8-008, milestone: M8, title: GitHub adapter, depends_on: [TASK-M8-006], status: planned }
+  - { id: TASK-M8-009, milestone: M8, title: Cursor extension scaffold, depends_on: [TASK-M8-006], status: planned }
+  - { id: TASK-M8-010, milestone: M8, title: Extension trust and safety, depends_on: [TASK-M8-009], status: planned }
+  - { id: TASK-M8-011, milestone: M8, title: End to end operator workflow, depends_on: [TASK-M8-007, TASK-M8-008, TASK-M8-010], status: planned }
+  - { id: TASK-M8-012, milestone: M8, title: Observability, depends_on: [TASK-M8-011], status: planned }
+  - { id: TASK-M8-013, milestone: M8, title: Backup restore and audit export, depends_on: [TASK-M8-011], status: planned }
+  - { id: TASK-M8-014, milestone: M8, title: Operational runbooks, depends_on: [TASK-M8-012, TASK-M8-013], status: planned }
+  - { id: TASK-M8-015, milestone: M8, title: Security and privacy review, depends_on: [TASK-M8-010, TASK-M8-014], status: planned }
+  - { id: TASK-M8-016, milestone: M8, title: Production readiness test, depends_on: [TASK-M8-011, TASK-M8-015], status: planned }

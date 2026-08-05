@@ -34,6 +34,7 @@ For a decision, retrieve the relevant foundation, accepted decision, constraints
 | What prevents hallucinated company facts? | `architecture/epistemics-and-governance.md` | PRP-009 through PRP-012 |
 | Which graph stores what? | `architecture/runtime-and-graphs.md` | DEC-005 |
 | What should we build first? | `implementation/build-sequence.md` | `product/cursor-mvp.md` |
+| How does a smaller model implement it? | `../implementation/README.md` | `../implementation/taskboard.yaml`, active milestone file |
 | What is explicitly out of scope? | `04-boundaries-and-non-goals.md` | deferred section in build sequence |
 | How should an implementation be tested? | `implementation/evaluation-strategy.md` | MVP success criteria |
 | Which choices are settled? | `decisions/decision-log.md` | `catalog.yaml` |

@@ -119,6 +119,24 @@ Each decision records the current accepted direction. Implementation-specific de
 
 **Decision:** Prefer one GAUDI deployment with isolated workspaces, Git/CI boundaries, and adapters. Native federation is justified only by irreducible authority boundaries and is deferred.
 
+## DEC-015 — M0–M8 implementation roadmap
+
+**Status:** accepted
+
+**Decision:** Preserve the established milestone boundaries: M0 foundation; M1 governance; M2 workspace genesis; M3 context/Mission proposal; M4 requirements/tests/gates; M5 execution; M6 evidence/completion; M7 review/revision; M8 verification/acceptance/operations/integrations.
+
+**Rationale:** These boundaries keep facts, interpretation, authorization, execution, evidence, review, and acceptance separate. M2–M6 are first proven as one thin deterministic vertical slice.
+
+## DEC-016 — TypeScript modular-monolith implementation
+
+**Status:** accepted for initial implementation
+
+**Decision:** Use a strict TypeScript/pnpm modular monolith with separate API and worker processes, JSON-Schema-first contracts, Kysely/explicit SQL migrations, SQLite for the first local slice, and PostgreSQL as a later dialect target.
+
+**Rationale:** Shared contracts with the Cursor extension, strong discriminated unions, relational governance constraints, low operational complexity, and replaceable adapters.
+
+**Reconsider when:** measured scaling, deployment, or language/tooling constraints demonstrate a concrete limitation.
+
 ## Superseded or corrected propositions
 
 - “Every operator can be universal if context changes” is superseded by DEC-008.

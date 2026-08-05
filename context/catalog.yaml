@@ -88,6 +88,8 @@ accepted_decisions:
   - DEC-012
   - DEC-013
   - DEC-014
+  - DEC-015
+  - DEC-016
 
 open_questions:
   milestone_0: [OQ-001, OQ-002, OQ-003, OQ-014]

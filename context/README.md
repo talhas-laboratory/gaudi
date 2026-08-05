@@ -64,6 +64,7 @@ Then retrieve topic-specific documents through [`query-guide.md`](query-guide.md
 | MVP | [`product/cursor-mvp.md`](product/cursor-mvp.md) | Initial vertical slice and acceptance boundary |
 | Experience | [`product/experience-and-applications.md`](product/experience-and-applications.md) | Embedded UX, cockpit, and later domains |
 | Build | [`implementation/build-sequence.md`](implementation/build-sequence.md) | Implementation order and milestones |
+| Execution manual | [`../implementation/README.md`](../implementation/README.md) | M0-M8 task-by-task instructions for coding agents |
 | Quality | [`implementation/evaluation-strategy.md`](implementation/evaluation-strategy.md) | Evaluation and test strategy |
 | Decisions | [`decisions/decision-log.md`](decisions/decision-log.md) | Accepted and superseded decisions |
 | Unknowns | [`open-questions.md`](open-questions.md) | Open architectural questions and resolution criteria |

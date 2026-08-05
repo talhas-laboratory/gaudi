@@ -152,6 +152,21 @@ that the current corpus leaves open.
 
 **Implementation record:** `ADR-0006` and `TASK-M1-002`.
 
+## DEC-018 — Bounded role and delegation evaluator
+
+**Status:** accepted for M1 implementation
+
+**Decision:** Use a deterministic default-deny evaluator with explicit role capability inputs,
+exact-or-`*` action/object scopes, numeric risk ceilings, temporal assignment/grant checks, and
+one-hop delegation. A delegated grant cannot exceed the grantor's direct capability. Eligible role
+statuses are configurable and default to `active`; this does not define the future role taxonomy.
+
+**Rationale:** M1 needs an inspectable authorization boundary without inventing a general policy
+language, transitive delegation semantics, or implicit capabilities from role names before the
+policy registry task owns those decisions.
+
+**Implementation record:** `ADR-0007` and `TASK-M1-005`.
+
 ## Superseded or corrected propositions
 
 - “Every operator can be universal if context changes” is superseded by DEC-008.

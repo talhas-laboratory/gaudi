@@ -66,6 +66,20 @@ export interface CommandReceiptTable {
   created_at: string;
 }
 
+export interface DelegationGrantTable {
+  id: string;
+  tenant_id: string;
+  workspace_id: string;
+  grantor_actor_id: string;
+  grantee_actor_id: string;
+  action_scope: string;
+  object_scope: string;
+  risk_limit: number;
+  expires_at: string | null;
+  revoked_at: string | null;
+  revision: number;
+}
+
 /**
  * Tables owned by the persistence adapter itself. Domain tables are added by
  * their owning milestone and are deliberately not hidden in this package.
@@ -78,6 +92,7 @@ export interface SqliteDatabase {
   roles: RoleTable;
   role_assignments: RoleAssignmentTable;
   command_receipts: CommandReceiptTable;
+  delegation_grants: DelegationGrantTable;
 }
 
 export interface SqliteConnectionOptions {

@@ -258,6 +258,20 @@ export class SqliteIdentityRepository implements IdentityRepository {
     return row ? mapRoleAssignment(row) : null;
   }
 
+  async listRoleAssignments(
+    tenantId: TenantId,
+    workspaceId: WorkspaceId,
+  ): Promise<readonly RoleAssignmentRecord[]> {
+    const rows = await this.#db
+      .selectFrom('role_assignments')
+      .selectAll()
+      .where('tenant_id', '=', tenantId)
+      .where('workspace_id', '=', workspaceId)
+      .orderBy('id', 'asc')
+      .execute();
+    return rows.map(mapRoleAssignment);
+  }
+
   async #requireTenant(tenantId: TenantId): Promise<void> {
     if (!(await this.getTenant(tenantId))) {
       throw new TenantScopeViolation(`Tenant does not exist: ${tenantId}`);

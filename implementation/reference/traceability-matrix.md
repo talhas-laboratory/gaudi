@@ -40,6 +40,7 @@ This matrix prevents the implementation plan from drifting away from the canonic
 | DEC-005 four linked graphs | M2/M3/M5 | M2-003, M3-002, M3-008, M5-005 | Separate world/station/derivation/control records |
 | DEC-006 relational canonical storage | M1 onward | M1-001, M1-002 | FK/revision/transaction tests |
 | DEC-017 tenant-scoped identity constraints | M1 | M1-002 | Composite-FK and scoped-repository tests |
+| DEC-018 bounded role/delegation evaluator | M1 | M1-005 | Default-deny, scope, expiry, and risk-ceiling tests |
 | DEC-009 Cursor-first slice | M0/M8 | M0-006, M8-009, M8-011 | End-to-end editor workflow |
 | DEC-011 repository/server acceptance | M8 | M8-006, M8-008 | Gate-owned GitHub status |
 | DEC-013 defer deep user model | M3 | M3-001, M3-011 | Only explicit corrections/preferences used |

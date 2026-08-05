@@ -4,7 +4,7 @@ title: SQLite migrations and local database operations
 status: accepted
 type: operations
 updated: 2026-08-05
-depends_on: [ADR-0003, ADR-0004, IMP-DATA-MODEL]
+depends_on: [ADR-0003, ADR-0004, IMP-DATA-MODEL, IMP-CROSS-CONTRACTS, IMP-API-EVENTS]
 ---
 
 # SQLite migrations and local database operations
@@ -62,3 +62,27 @@ and role assignments. Every scoped child uses composite tenant foreign keys. The
 no record and a mismatched assignment raises `TENANT_SCOPE_VIOLATION`. Tenant, actor, and role status
 strings remain non-empty but extensible; only the workspace lifecycle is constrained until a later
 governance task specifies the other state machines.
+
+## Command processing and receipts
+
+The kernel command bus enforces this order for every registered command:
+
+```text
+parse -> authenticate -> validate scope -> authorize -> idempotency lookup
+-> expected revision -> transaction -> handler -> events/outbox -> result
+```
+
+Payload schemas are registered with the command type and are checked together with the canonical
+command envelope before authentication runs. Authentication, scope validation, authorization, and
+revision checks are injected ports; the bus executes only an `ALLOW` authorization decision and
+never infers tenant or workspace scope from ambient state.
+
+`0003_command-receipts.sql` stores a committed result, canonical payload hash, and scoped
+idempotency key. Repeating the same `(tenant, workspace, idempotency key)` with the same command
+type and payload returns the stored result without invoking the handler. Reusing the key for a
+different payload returns `IDEMPOTENCY_CONFLICT`.
+
+The SQLite transaction wrapper persists receipts atomically. Event and outbox writes are explicit
+transaction ports, but this task's adapter does not yet implement their tables; requesting either
+capability fails with `CAPABILITY_UNAVAILABLE` and rolls the transaction back. `TASK-M1-008` owns
+their durable implementation.

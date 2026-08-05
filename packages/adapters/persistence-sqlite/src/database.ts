@@ -54,6 +54,18 @@ export interface RoleAssignmentTable {
   revoked_at: string | null;
 }
 
+export interface CommandReceiptTable {
+  id: string;
+  tenant_id: string;
+  workspace_id: string;
+  idempotency_key: string;
+  command_type: string;
+  payload_hash: string;
+  result_json: string;
+  status: string;
+  created_at: string;
+}
+
 /**
  * Tables owned by the persistence adapter itself. Domain tables are added by
  * their owning milestone and are deliberately not hidden in this package.
@@ -65,6 +77,7 @@ export interface SqliteDatabase {
   actors: ActorTable;
   roles: RoleTable;
   role_assignments: RoleAssignmentTable;
+  command_receipts: CommandReceiptTable;
 }
 
 export interface SqliteConnectionOptions {

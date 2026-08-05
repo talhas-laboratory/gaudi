@@ -2,6 +2,7 @@ export {
   DEFAULT_BUSY_TIMEOUT_MS,
   createSqliteConnection,
   type ActorTable,
+  type CommandReceiptTable,
   type RoleAssignmentTable,
   type RoleTable,
   type SchemaVersionRow,
@@ -12,6 +13,10 @@ export {
   type TenantTable,
   type WorkspaceTable,
 } from './database.js';
+export {
+  SqliteCommandReceiptStore,
+  SqliteCommandTransactionManager,
+} from './command-receipts.js';
 export {
   MigrationError,
   SCHEMA_VERSION_TABLE,

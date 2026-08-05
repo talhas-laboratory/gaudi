@@ -33,6 +33,7 @@
     "@gaudi/kernel": "workspace:*",
     "@types/node": "24.13.3",
     "@gaudi/persistence-sqlite": "workspace:*",
+    "@sinclair/typebox": "0.34.52",
     "typescript": "7.0.2",
     "vitest": "4.1.10",
     "yaml": "catalog:"

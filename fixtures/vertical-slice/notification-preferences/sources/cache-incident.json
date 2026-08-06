@@ -1,0 +1,12 @@
+{
+  "sourceId": "SRC-CACHE-INCIDENT-001",
+  "authority": "incident-review",
+  "revision": "notification-cache-incident-2026-07-14",
+  "epistemicStatus": "reported",
+  "determination": "determined",
+  "incident": {
+    "statement": "A previous preference change left a delivery cache stale, so notifications continued using the old value.",
+    "failureMode": "preference-write-without-delivery-cache-invalidation",
+    "requiredRegression": "changing a workspace preference invalidates the delivery-policy cache before subsequent evaluation"
+  }
+}

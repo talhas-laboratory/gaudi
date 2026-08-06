@@ -1,0 +1,19 @@
+{
+  "sourceId": "SRC-WORKSPACE-SCOPE-001",
+  "authority": "product-architecture",
+  "revision": "notification-scope-decision-v1",
+  "epistemicStatus": "observed",
+  "determination": "determined",
+  "decision": {
+    "scope": "workspace",
+    "statement": "Notification preferences are stored and administered at workspace scope for this product boundary.",
+    "outOfScope": ["individual-user-preferences"],
+    "rationale": "The MVP needs one explicit scope boundary before persistence and authorization are implemented."
+  },
+  "openQuestions": [
+    {
+      "id": "OQ-NOTIF-CATEGORY-TAXONOMY",
+      "statement": "The exact optional notification category taxonomy is not decided by this source."
+    }
+  ]
+}

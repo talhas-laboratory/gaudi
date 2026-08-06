@@ -1,0 +1,23 @@
+{
+  "name": "@gaudi/testkit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Deterministic test utilities shared by GAUDI packages.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@gaudi/contracts": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean"
+  }
+}

@@ -111,6 +111,14 @@ EvaluateGate
 DecideAcceptance
 ```
 
+## Committed result and audit linkage
+
+Every synchronously committed command result retains the authorization policy input as an additive
+nullable `policySnapshotId` reference. A non-null value identifies an immutable snapshot that can be
+loaded during audit reconstruction; `null` means authorization did not bind a snapshot. Receipts
+written before this field existed remain readable but audit reconstruction reports the missing
+evidence instead of selecting a current policy or re-running authorization.
+
 ## Event naming
 
 Each accepted command emits at least one past-tense event. Examples:

@@ -1,0 +1,27 @@
+{
+  "sourceId": "SRC-PRODUCT-EVIDENCE-001",
+  "authority": "product-research",
+  "revision": "product-evidence-v3",
+  "epistemicStatus": "reported",
+  "determination": "suggestive",
+  "claims": [
+    {
+      "claimId": "CLAIM-NOTIFICATION-OVERLOAD",
+      "statement": "Customers report notification overload and difficulty distinguishing urgent messages from informational messages.",
+      "epistemicStatus": "reported",
+      "determination": "suggestive"
+    },
+    {
+      "claimId": "CLAIM-THREE-TOGGLES",
+      "statement": "A request for three notification toggles has been proposed as one possible product solution.",
+      "epistemicStatus": "reported",
+      "determination": "suggestive"
+    },
+    {
+      "claimId": "CLAIM-OPT-OUTS",
+      "statement": "Product analytics show users opting out of notifications, but the data does not identify which categories should be configurable.",
+      "epistemicStatus": "observed",
+      "determination": "suggestive"
+    }
+  ]
+}

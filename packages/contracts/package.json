@@ -1,0 +1,26 @@
+{
+  "name": "@gaudi/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime and wire contracts shared across GAUDI module boundaries.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "schemas"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "generate:schemas": "pnpm build && node scripts/generate-schemas.mjs",
+    "test": "pnpm build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "0.34.52"
+  }
+}

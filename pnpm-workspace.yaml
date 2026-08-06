@@ -1,0 +1,25 @@
+packages:
+  - packages/*
+  - packages/adapters/*
+  - apps/*
+
+allowBuilds:
+  better-sqlite3: true
+
+catalog:
+  yaml: 2.8.1
+
+catalogMode: strict
+
+cleanupUnusedCatalogs: true
+
+linkWorkspacePackages: false
+
+minimumReleaseAgeExclude:
+  - better-sqlite3@13.0.3
+
+preferWorkspacePackages: false
+
+saveWorkspaceProtocol: rolling
+
+sharedWorkspaceLockfile: true

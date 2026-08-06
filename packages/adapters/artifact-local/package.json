@@ -1,0 +1,24 @@
+{
+  "name": "@gaudi/artifact-local",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Local content-addressed artifact-store adapter for GAUDI.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean"
+  },
+  "dependencies": {
+    "@gaudi/contracts": "workspace:*",
+    "@gaudi/workspace": "workspace:*"
+  }
+}

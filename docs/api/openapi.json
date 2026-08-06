@@ -1,0 +1,4850 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GAUDI kernel API",
+    "description": "Thin transport surface over the in-process governance-kernel application port.",
+    "version": "0.0.0"
+  },
+  "components": {
+    "schemas": {}
+  },
+  "paths": {
+    "/v1/commands": {
+      "post": {
+        "operationId": "postCommand",
+        "tags": ["commands"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Command envelope",
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "commandId",
+                  "commandType",
+                  "idempotencyKey",
+                  "tenantId",
+                  "workspaceId",
+                  "actorId",
+                  "correlationId",
+                  "issuedAt",
+                  "payload"
+                ],
+                "properties": {
+                  "commandId": {
+                    "title": "Command identifier",
+                    "type": "string",
+                    "pattern": "^cmd_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "commandType": {
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+                    "type": "string"
+                  },
+                  "idempotencyKey": {
+                    "title": "Idempotency key",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,255}$"
+                  },
+                  "tenantId": {
+                    "title": "Tenant identifier",
+                    "type": "string",
+                    "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "workspaceId": {
+                    "title": "Workspace identifier",
+                    "type": "string",
+                    "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "actorId": {
+                    "title": "Actor identifier",
+                    "type": "string",
+                    "pattern": "^act_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "expectedRevision": {
+                    "minimum": 1,
+                    "maximum": 9007199254740991,
+                    "type": "integer"
+                  },
+                  "correlationId": {
+                    "title": "Correlation identifier",
+                    "type": "string",
+                    "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "causationId": {
+                    "title": "GAUDI identifier",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 10,
+                    "maxLength": 161
+                  },
+                  "issuedAt": {
+                    "title": "UTC timestamp",
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                    "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                  },
+                  "payload": {
+                    "additionalProperties": true,
+                    "type": "object",
+                    "properties": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Committed command result",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "commandId",
+                    "commandType",
+                    "tenantId",
+                    "workspaceId",
+                    "actorId",
+                    "correlationId",
+                    "causationId",
+                    "target",
+                    "committedAt",
+                    "data"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["committed"]
+                    },
+                    "commandId": {
+                      "title": "Command identifier",
+                      "type": "string",
+                      "pattern": "^cmd_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "commandType": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "tenantId": {
+                      "title": "Tenant identifier",
+                      "type": "string",
+                      "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "workspaceId": {
+                      "title": "Workspace identifier",
+                      "type": "string",
+                      "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "actorId": {
+                      "title": "Actor identifier",
+                      "type": "string",
+                      "pattern": "^act_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "causationId": {
+                      "anyOf": [
+                        {
+                          "title": "GAUDI identifier",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 10,
+                          "maxLength": 161
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "policySnapshotId": {
+                      "anyOf": [
+                        {
+                          "title": "GAUDI identifier",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 10,
+                          "maxLength": 161
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "target": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "type": "object",
+                          "required": ["aggregateType", "aggregateId", "revision"],
+                          "properties": {
+                            "aggregateType": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "aggregateId": {
+                              "title": "GAUDI identifier",
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                              "minLength": 10,
+                              "maxLength": 161
+                            },
+                            "revision": {
+                              "minimum": 1,
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "committedAt": {
+                      "title": "UTC timestamp",
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                      "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                    },
+                    "data": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tenants": {
+      "post": {
+        "operationId": "postCreateTenant",
+        "tags": ["commands"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Command envelope",
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "commandId",
+                  "commandType",
+                  "idempotencyKey",
+                  "tenantId",
+                  "workspaceId",
+                  "actorId",
+                  "correlationId",
+                  "issuedAt",
+                  "payload"
+                ],
+                "properties": {
+                  "commandId": {
+                    "title": "Command identifier",
+                    "type": "string",
+                    "pattern": "^cmd_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "commandType": {
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+                    "type": "string"
+                  },
+                  "idempotencyKey": {
+                    "title": "Idempotency key",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,255}$"
+                  },
+                  "tenantId": {
+                    "title": "Tenant identifier",
+                    "type": "string",
+                    "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "workspaceId": {
+                    "title": "Workspace identifier",
+                    "type": "string",
+                    "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "actorId": {
+                    "title": "Actor identifier",
+                    "type": "string",
+                    "pattern": "^act_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "expectedRevision": {
+                    "minimum": 1,
+                    "maximum": 9007199254740991,
+                    "type": "integer"
+                  },
+                  "correlationId": {
+                    "title": "Correlation identifier",
+                    "type": "string",
+                    "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "causationId": {
+                    "title": "GAUDI identifier",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 10,
+                    "maxLength": 161
+                  },
+                  "issuedAt": {
+                    "title": "UTC timestamp",
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                    "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                  },
+                  "payload": {
+                    "additionalProperties": true,
+                    "type": "object",
+                    "properties": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Committed command result",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "commandId",
+                    "commandType",
+                    "tenantId",
+                    "workspaceId",
+                    "actorId",
+                    "correlationId",
+                    "causationId",
+                    "target",
+                    "committedAt",
+                    "data"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["committed"]
+                    },
+                    "commandId": {
+                      "title": "Command identifier",
+                      "type": "string",
+                      "pattern": "^cmd_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "commandType": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "tenantId": {
+                      "title": "Tenant identifier",
+                      "type": "string",
+                      "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "workspaceId": {
+                      "title": "Workspace identifier",
+                      "type": "string",
+                      "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "actorId": {
+                      "title": "Actor identifier",
+                      "type": "string",
+                      "pattern": "^act_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "causationId": {
+                      "anyOf": [
+                        {
+                          "title": "GAUDI identifier",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 10,
+                          "maxLength": 161
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "policySnapshotId": {
+                      "anyOf": [
+                        {
+                          "title": "GAUDI identifier",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 10,
+                          "maxLength": 161
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "target": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "type": "object",
+                          "required": ["aggregateType", "aggregateId", "revision"],
+                          "properties": {
+                            "aggregateType": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "aggregateId": {
+                              "title": "GAUDI identifier",
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                              "minLength": 10,
+                              "maxLength": 161
+                            },
+                            "revision": {
+                              "minimum": 1,
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "committedAt": {
+                      "title": "UTC timestamp",
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                      "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                    },
+                    "data": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}": {
+      "post": {
+        "operationId": "postCreateWorkspace",
+        "tags": ["workspaces"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Command envelope",
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "commandId",
+                  "commandType",
+                  "idempotencyKey",
+                  "tenantId",
+                  "workspaceId",
+                  "actorId",
+                  "correlationId",
+                  "issuedAt",
+                  "payload"
+                ],
+                "properties": {
+                  "commandId": {
+                    "title": "Command identifier",
+                    "type": "string",
+                    "pattern": "^cmd_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "commandType": {
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+                    "type": "string"
+                  },
+                  "idempotencyKey": {
+                    "title": "Idempotency key",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,255}$"
+                  },
+                  "tenantId": {
+                    "title": "Tenant identifier",
+                    "type": "string",
+                    "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "workspaceId": {
+                    "title": "Workspace identifier",
+                    "type": "string",
+                    "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "actorId": {
+                    "title": "Actor identifier",
+                    "type": "string",
+                    "pattern": "^act_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "expectedRevision": {
+                    "minimum": 1,
+                    "maximum": 9007199254740991,
+                    "type": "integer"
+                  },
+                  "correlationId": {
+                    "title": "Correlation identifier",
+                    "type": "string",
+                    "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "causationId": {
+                    "title": "GAUDI identifier",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 10,
+                    "maxLength": 161
+                  },
+                  "issuedAt": {
+                    "title": "UTC timestamp",
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                    "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                  },
+                  "payload": {
+                    "additionalProperties": true,
+                    "type": "object",
+                    "properties": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "workspaceId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Committed command result",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "commandId",
+                    "commandType",
+                    "tenantId",
+                    "workspaceId",
+                    "actorId",
+                    "correlationId",
+                    "causationId",
+                    "target",
+                    "committedAt",
+                    "data"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["committed"]
+                    },
+                    "commandId": {
+                      "title": "Command identifier",
+                      "type": "string",
+                      "pattern": "^cmd_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "commandType": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "tenantId": {
+                      "title": "Tenant identifier",
+                      "type": "string",
+                      "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "workspaceId": {
+                      "title": "Workspace identifier",
+                      "type": "string",
+                      "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "actorId": {
+                      "title": "Actor identifier",
+                      "type": "string",
+                      "pattern": "^act_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "causationId": {
+                      "anyOf": [
+                        {
+                          "title": "GAUDI identifier",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 10,
+                          "maxLength": 161
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "policySnapshotId": {
+                      "anyOf": [
+                        {
+                          "title": "GAUDI identifier",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 10,
+                          "maxLength": 161
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "target": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "type": "object",
+                          "required": ["aggregateType", "aggregateId", "revision"],
+                          "properties": {
+                            "aggregateType": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "aggregateId": {
+                              "title": "GAUDI identifier",
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                              "minLength": 10,
+                              "maxLength": 161
+                            },
+                            "revision": {
+                              "minimum": 1,
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "committedAt": {
+                      "title": "UTC timestamp",
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                      "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                    },
+                    "data": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "getWorkspace",
+        "tags": ["workspaces"],
+        "parameters": [
+          {
+            "schema": {
+              "title": "Tenant identifier",
+              "type": "string",
+              "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+              "minLength": 12,
+              "maxLength": 132
+            },
+            "in": "query",
+            "name": "tenantId",
+            "required": true
+          },
+          {
+            "schema": {
+              "title": "Workspace identifier",
+              "type": "string",
+              "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+              "minLength": 12,
+              "maxLength": 132
+            },
+            "in": "path",
+            "name": "workspaceId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Workspace response",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "tenantId",
+                    "name",
+                    "status",
+                    "revision",
+                    "createdAt",
+                    "updatedAt"
+                  ],
+                  "properties": {
+                    "id": {
+                      "title": "Workspace identifier",
+                      "type": "string",
+                      "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "tenantId": {
+                      "title": "Tenant identifier",
+                      "type": "string",
+                      "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "name": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "status": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["provisioning"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["active"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["suspended"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["archived"]
+                        }
+                      ]
+                    },
+                    "revision": {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "createdAt": {
+                      "title": "UTC timestamp",
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                      "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                    },
+                    "updatedAt": {
+                      "title": "UTC timestamp",
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                      "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/grants": {
+      "post": {
+        "operationId": "postGrantDelegation",
+        "tags": ["workspaces"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Command envelope",
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "commandId",
+                  "commandType",
+                  "idempotencyKey",
+                  "tenantId",
+                  "workspaceId",
+                  "actorId",
+                  "correlationId",
+                  "issuedAt",
+                  "payload"
+                ],
+                "properties": {
+                  "commandId": {
+                    "title": "Command identifier",
+                    "type": "string",
+                    "pattern": "^cmd_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "commandType": {
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+                    "type": "string"
+                  },
+                  "idempotencyKey": {
+                    "title": "Idempotency key",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,255}$"
+                  },
+                  "tenantId": {
+                    "title": "Tenant identifier",
+                    "type": "string",
+                    "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "workspaceId": {
+                    "title": "Workspace identifier",
+                    "type": "string",
+                    "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "actorId": {
+                    "title": "Actor identifier",
+                    "type": "string",
+                    "pattern": "^act_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "expectedRevision": {
+                    "minimum": 1,
+                    "maximum": 9007199254740991,
+                    "type": "integer"
+                  },
+                  "correlationId": {
+                    "title": "Correlation identifier",
+                    "type": "string",
+                    "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "causationId": {
+                    "title": "GAUDI identifier",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 10,
+                    "maxLength": 161
+                  },
+                  "issuedAt": {
+                    "title": "UTC timestamp",
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                    "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                  },
+                  "payload": {
+                    "additionalProperties": true,
+                    "type": "object",
+                    "properties": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "workspaceId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Committed command result",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "commandId",
+                    "commandType",
+                    "tenantId",
+                    "workspaceId",
+                    "actorId",
+                    "correlationId",
+                    "causationId",
+                    "target",
+                    "committedAt",
+                    "data"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["committed"]
+                    },
+                    "commandId": {
+                      "title": "Command identifier",
+                      "type": "string",
+                      "pattern": "^cmd_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "commandType": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "tenantId": {
+                      "title": "Tenant identifier",
+                      "type": "string",
+                      "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "workspaceId": {
+                      "title": "Workspace identifier",
+                      "type": "string",
+                      "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "actorId": {
+                      "title": "Actor identifier",
+                      "type": "string",
+                      "pattern": "^act_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "causationId": {
+                      "anyOf": [
+                        {
+                          "title": "GAUDI identifier",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 10,
+                          "maxLength": 161
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "policySnapshotId": {
+                      "anyOf": [
+                        {
+                          "title": "GAUDI identifier",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 10,
+                          "maxLength": 161
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "target": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "type": "object",
+                          "required": ["aggregateType", "aggregateId", "revision"],
+                          "properties": {
+                            "aggregateType": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "aggregateId": {
+                              "title": "GAUDI identifier",
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                              "minLength": 10,
+                              "maxLength": 161
+                            },
+                            "revision": {
+                              "minimum": 1,
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "committedAt": {
+                      "title": "UTC timestamp",
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                      "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                    },
+                    "data": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/approvals": {
+      "post": {
+        "operationId": "postRecordApproval",
+        "tags": ["workspaces"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Command envelope",
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "commandId",
+                  "commandType",
+                  "idempotencyKey",
+                  "tenantId",
+                  "workspaceId",
+                  "actorId",
+                  "correlationId",
+                  "issuedAt",
+                  "payload"
+                ],
+                "properties": {
+                  "commandId": {
+                    "title": "Command identifier",
+                    "type": "string",
+                    "pattern": "^cmd_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "commandType": {
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+                    "type": "string"
+                  },
+                  "idempotencyKey": {
+                    "title": "Idempotency key",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,255}$"
+                  },
+                  "tenantId": {
+                    "title": "Tenant identifier",
+                    "type": "string",
+                    "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "workspaceId": {
+                    "title": "Workspace identifier",
+                    "type": "string",
+                    "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "actorId": {
+                    "title": "Actor identifier",
+                    "type": "string",
+                    "pattern": "^act_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "expectedRevision": {
+                    "minimum": 1,
+                    "maximum": 9007199254740991,
+                    "type": "integer"
+                  },
+                  "correlationId": {
+                    "title": "Correlation identifier",
+                    "type": "string",
+                    "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 12,
+                    "maxLength": 132
+                  },
+                  "causationId": {
+                    "title": "GAUDI identifier",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                    "minLength": 10,
+                    "maxLength": 161
+                  },
+                  "issuedAt": {
+                    "title": "UTC timestamp",
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                    "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                  },
+                  "payload": {
+                    "additionalProperties": true,
+                    "type": "object",
+                    "properties": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "workspaceId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Committed command result",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "commandId",
+                    "commandType",
+                    "tenantId",
+                    "workspaceId",
+                    "actorId",
+                    "correlationId",
+                    "causationId",
+                    "target",
+                    "committedAt",
+                    "data"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["committed"]
+                    },
+                    "commandId": {
+                      "title": "Command identifier",
+                      "type": "string",
+                      "pattern": "^cmd_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "commandType": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "tenantId": {
+                      "title": "Tenant identifier",
+                      "type": "string",
+                      "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "workspaceId": {
+                      "title": "Workspace identifier",
+                      "type": "string",
+                      "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "actorId": {
+                      "title": "Actor identifier",
+                      "type": "string",
+                      "pattern": "^act_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "causationId": {
+                      "anyOf": [
+                        {
+                          "title": "GAUDI identifier",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 10,
+                          "maxLength": 161
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "policySnapshotId": {
+                      "anyOf": [
+                        {
+                          "title": "GAUDI identifier",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 10,
+                          "maxLength": 161
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "target": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "type": "object",
+                          "required": ["aggregateType", "aggregateId", "revision"],
+                          "properties": {
+                            "aggregateType": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "aggregateId": {
+                              "title": "GAUDI identifier",
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                              "minLength": 10,
+                              "maxLength": 161
+                            },
+                            "revision": {
+                              "minimum": 1,
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "committedAt": {
+                      "title": "UTC timestamp",
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                      "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                    },
+                    "data": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/commands/{commandId}": {
+      "get": {
+        "operationId": "getCommandReceipt",
+        "tags": ["commands"],
+        "parameters": [
+          {
+            "schema": {
+              "title": "Tenant identifier",
+              "type": "string",
+              "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+              "minLength": 12,
+              "maxLength": 132
+            },
+            "in": "query",
+            "name": "tenantId",
+            "required": true
+          },
+          {
+            "schema": {
+              "title": "Workspace identifier",
+              "type": "string",
+              "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+              "minLength": 12,
+              "maxLength": 132
+            },
+            "in": "query",
+            "name": "workspaceId",
+            "required": true
+          },
+          {
+            "schema": {
+              "title": "GAUDI identifier",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+              "minLength": 10,
+              "maxLength": 161
+            },
+            "in": "query",
+            "name": "after",
+            "required": false
+          },
+          {
+            "schema": {
+              "title": "Command identifier",
+              "type": "string",
+              "pattern": "^cmd_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+              "minLength": 12,
+              "maxLength": 132
+            },
+            "in": "path",
+            "name": "commandId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Command receipt response",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "tenantId",
+                    "workspaceId",
+                    "idempotencyKey",
+                    "commandType",
+                    "payloadHash",
+                    "result",
+                    "status",
+                    "createdAt"
+                  ],
+                  "properties": {
+                    "id": {
+                      "title": "GAUDI identifier",
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 10,
+                      "maxLength": 161
+                    },
+                    "tenantId": {
+                      "title": "Tenant identifier",
+                      "type": "string",
+                      "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "workspaceId": {
+                      "title": "Workspace identifier",
+                      "type": "string",
+                      "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "idempotencyKey": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "commandType": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "payloadHash": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "result": {
+                      "title": "Committed command result",
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "commandId",
+                        "commandType",
+                        "tenantId",
+                        "workspaceId",
+                        "actorId",
+                        "correlationId",
+                        "causationId",
+                        "target",
+                        "committedAt",
+                        "data"
+                      ],
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": ["committed"]
+                        },
+                        "commandId": {
+                          "title": "Command identifier",
+                          "type": "string",
+                          "pattern": "^cmd_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 12,
+                          "maxLength": 132
+                        },
+                        "commandType": {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "tenantId": {
+                          "title": "Tenant identifier",
+                          "type": "string",
+                          "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 12,
+                          "maxLength": 132
+                        },
+                        "workspaceId": {
+                          "title": "Workspace identifier",
+                          "type": "string",
+                          "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 12,
+                          "maxLength": 132
+                        },
+                        "actorId": {
+                          "title": "Actor identifier",
+                          "type": "string",
+                          "pattern": "^act_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 12,
+                          "maxLength": 132
+                        },
+                        "correlationId": {
+                          "title": "Correlation identifier",
+                          "type": "string",
+                          "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 12,
+                          "maxLength": 132
+                        },
+                        "causationId": {
+                          "anyOf": [
+                            {
+                              "title": "GAUDI identifier",
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                              "minLength": 10,
+                              "maxLength": 161
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "policySnapshotId": {
+                          "anyOf": [
+                            {
+                              "title": "GAUDI identifier",
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                              "minLength": 10,
+                              "maxLength": 161
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "target": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "type": "object",
+                              "required": ["aggregateType", "aggregateId", "revision"],
+                              "properties": {
+                                "aggregateType": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "aggregateId": {
+                                  "title": "GAUDI identifier",
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                                  "minLength": 10,
+                                  "maxLength": 161
+                                },
+                                "revision": {
+                                  "minimum": 1,
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "committedAt": {
+                          "title": "UTC timestamp",
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                          "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                        },
+                        "data": {}
+                      }
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": ["committed"]
+                    },
+                    "createdAt": {
+                      "title": "UTC timestamp",
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                      "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/events": {
+      "get": {
+        "operationId": "listEvents",
+        "tags": ["events"],
+        "parameters": [
+          {
+            "schema": {
+              "title": "Tenant identifier",
+              "type": "string",
+              "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+              "minLength": 12,
+              "maxLength": 132
+            },
+            "in": "query",
+            "name": "tenantId",
+            "required": true
+          },
+          {
+            "schema": {
+              "title": "Workspace identifier",
+              "type": "string",
+              "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+              "minLength": 12,
+              "maxLength": 132
+            },
+            "in": "query",
+            "name": "workspaceId",
+            "required": true
+          },
+          {
+            "schema": {
+              "title": "GAUDI identifier",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+              "minLength": 10,
+              "maxLength": 161
+            },
+            "in": "query",
+            "name": "after",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "title": "Event envelope",
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "eventId",
+                      "eventType",
+                      "schemaVersion",
+                      "tenantId",
+                      "workspaceId",
+                      "aggregateType",
+                      "aggregateId",
+                      "aggregateRevision",
+                      "occurredAt",
+                      "actorId",
+                      "correlationId",
+                      "causationId",
+                      "payload"
+                    ],
+                    "properties": {
+                      "eventId": {
+                        "title": "Event identifier",
+                        "type": "string",
+                        "pattern": "^evt_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                        "minLength": 12,
+                        "maxLength": 132
+                      },
+                      "eventType": {
+                        "minLength": 1,
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+                        "type": "string"
+                      },
+                      "schemaVersion": {
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "tenantId": {
+                        "title": "Tenant identifier",
+                        "type": "string",
+                        "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                        "minLength": 12,
+                        "maxLength": 132
+                      },
+                      "workspaceId": {
+                        "title": "Workspace identifier",
+                        "type": "string",
+                        "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                        "minLength": 12,
+                        "maxLength": 132
+                      },
+                      "aggregateType": {
+                        "minLength": 1,
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+                        "type": "string"
+                      },
+                      "aggregateId": {
+                        "title": "GAUDI identifier",
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                        "minLength": 10,
+                        "maxLength": 161
+                      },
+                      "aggregateRevision": {
+                        "minimum": 1,
+                        "maximum": 9007199254740991,
+                        "type": "integer"
+                      },
+                      "occurredAt": {
+                        "title": "UTC timestamp",
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                        "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                      },
+                      "actorId": {
+                        "title": "Actor identifier",
+                        "type": "string",
+                        "pattern": "^act_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                        "minLength": 12,
+                        "maxLength": 132
+                      },
+                      "correlationId": {
+                        "title": "Correlation identifier",
+                        "type": "string",
+                        "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                        "minLength": 12,
+                        "maxLength": 132
+                      },
+                      "causationId": {
+                        "anyOf": [
+                          {
+                            "title": "GAUDI identifier",
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                            "minLength": 10,
+                            "maxLength": 161
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "payload": {
+                        "additionalProperties": true,
+                        "type": "object",
+                        "properties": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspaceId}/audit/{aggregateType}/{aggregateId}": {
+      "get": {
+        "operationId": "reconstructAggregateAudit",
+        "tags": ["audit"],
+        "parameters": [
+          {
+            "schema": {
+              "title": "Tenant identifier",
+              "type": "string",
+              "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+              "minLength": 12,
+              "maxLength": 132
+            },
+            "in": "query",
+            "name": "tenantId",
+            "required": true
+          },
+          {
+            "schema": {
+              "title": "Workspace identifier",
+              "type": "string",
+              "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+              "minLength": 12,
+              "maxLength": 132
+            },
+            "in": "path",
+            "name": "workspaceId",
+            "required": true
+          },
+          {
+            "schema": {
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z][A-Za-z0-9._:-]{0,127}$",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "aggregateType",
+            "required": true
+          },
+          {
+            "schema": {
+              "title": "GAUDI identifier",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+              "minLength": 10,
+              "maxLength": 161
+            },
+            "in": "path",
+            "name": "aggregateId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Deterministic aggregate audit reconstruction",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "scope",
+                    "aggregate",
+                    "commandReceipts",
+                    "revisions",
+                    "events",
+                    "policySnapshots",
+                    "approvals",
+                    "causationChain",
+                    "findings"
+                  ],
+                  "properties": {
+                    "scope": {
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": ["tenantId", "workspaceId"],
+                      "properties": {
+                        "tenantId": {
+                          "title": "Tenant identifier",
+                          "type": "string",
+                          "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 12,
+                          "maxLength": 132
+                        },
+                        "workspaceId": {
+                          "title": "Workspace identifier",
+                          "type": "string",
+                          "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 12,
+                          "maxLength": 132
+                        }
+                      }
+                    },
+                    "aggregate": {
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": ["aggregateType", "aggregateId"],
+                      "properties": {
+                        "aggregateType": {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "aggregateId": {
+                          "title": "GAUDI identifier",
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                          "minLength": 10,
+                          "maxLength": 161
+                        }
+                      }
+                    },
+                    "commandReceipts": {
+                      "type": "array",
+                      "items": {
+                        "title": "Command receipt response",
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "tenantId",
+                          "workspaceId",
+                          "idempotencyKey",
+                          "commandType",
+                          "payloadHash",
+                          "result",
+                          "status",
+                          "createdAt"
+                        ],
+                        "properties": {
+                          "id": {
+                            "title": "GAUDI identifier",
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                            "minLength": 10,
+                            "maxLength": 161
+                          },
+                          "tenantId": {
+                            "title": "Tenant identifier",
+                            "type": "string",
+                            "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                            "minLength": 12,
+                            "maxLength": 132
+                          },
+                          "workspaceId": {
+                            "title": "Workspace identifier",
+                            "type": "string",
+                            "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                            "minLength": 12,
+                            "maxLength": 132
+                          },
+                          "idempotencyKey": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "commandType": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "payloadHash": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "result": {
+                            "title": "Committed command result",
+                            "additionalProperties": false,
+                            "type": "object",
+                            "required": [
+                              "status",
+                              "commandId",
+                              "commandType",
+                              "tenantId",
+                              "workspaceId",
+                              "actorId",
+                              "correlationId",
+                              "causationId",
+                              "target",
+                              "committedAt",
+                              "data"
+                            ],
+                            "properties": {
+                              "status": {
+                                "type": "string",
+                                "enum": ["committed"]
+                              },
+                              "commandId": {
+                                "title": "Command identifier",
+                                "type": "string",
+                                "pattern": "^cmd_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                                "minLength": 12,
+                                "maxLength": 132
+                              },
+                              "commandType": {
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "tenantId": {
+                                "title": "Tenant identifier",
+                                "type": "string",
+                                "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                                "minLength": 12,
+                                "maxLength": 132
+                              },
+                              "workspaceId": {
+                                "title": "Workspace identifier",
+                                "type": "string",
+                                "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                                "minLength": 12,
+                                "maxLength": 132
+                              },
+                              "actorId": {
+                                "title": "Actor identifier",
+                                "type": "string",
+                                "pattern": "^act_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                                "minLength": 12,
+                                "maxLength": 132
+                              },
+                              "correlationId": {
+                                "title": "Correlation identifier",
+                                "type": "string",
+                                "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                                "minLength": 12,
+                                "maxLength": 132
+                              },
+                              "causationId": {
+                                "anyOf": [
+                                  {
+                                    "title": "GAUDI identifier",
+                                    "type": "string",
+                                    "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                                    "minLength": 10,
+                                    "maxLength": 161
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "policySnapshotId": {
+                                "anyOf": [
+                                  {
+                                    "title": "GAUDI identifier",
+                                    "type": "string",
+                                    "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                                    "minLength": 10,
+                                    "maxLength": 161
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "target": {
+                                "anyOf": [
+                                  {
+                                    "additionalProperties": false,
+                                    "type": "object",
+                                    "required": ["aggregateType", "aggregateId", "revision"],
+                                    "properties": {
+                                      "aggregateType": {
+                                        "minLength": 1,
+                                        "type": "string"
+                                      },
+                                      "aggregateId": {
+                                        "title": "GAUDI identifier",
+                                        "type": "string",
+                                        "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                                        "minLength": 10,
+                                        "maxLength": 161
+                                      },
+                                      "revision": {
+                                        "minimum": 1,
+                                        "type": "integer"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "committedAt": {
+                                "title": "UTC timestamp",
+                                "type": "string",
+                                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                                "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                              },
+                              "data": {}
+                            }
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": ["committed"]
+                          },
+                          "createdAt": {
+                            "title": "UTC timestamp",
+                            "type": "string",
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                            "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                          }
+                        }
+                      }
+                    },
+                    "revisions": {
+                      "type": "array",
+                      "items": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": ["revision", "commandIds", "eventIds"],
+                        "properties": {
+                          "revision": {
+                            "minimum": 1,
+                            "type": "integer"
+                          },
+                          "commandIds": {
+                            "type": "array",
+                            "items": {
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "eventIds": {
+                            "type": "array",
+                            "items": {
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "events": {
+                      "type": "array",
+                      "items": {
+                        "title": "Event envelope",
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "eventId",
+                          "eventType",
+                          "schemaVersion",
+                          "tenantId",
+                          "workspaceId",
+                          "aggregateType",
+                          "aggregateId",
+                          "aggregateRevision",
+                          "occurredAt",
+                          "actorId",
+                          "correlationId",
+                          "causationId",
+                          "payload"
+                        ],
+                        "properties": {
+                          "eventId": {
+                            "title": "Event identifier",
+                            "type": "string",
+                            "pattern": "^evt_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                            "minLength": 12,
+                            "maxLength": 132
+                          },
+                          "eventType": {
+                            "minLength": 1,
+                            "maxLength": 128,
+                            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+                            "type": "string"
+                          },
+                          "schemaVersion": {
+                            "minimum": 1,
+                            "type": "integer"
+                          },
+                          "tenantId": {
+                            "title": "Tenant identifier",
+                            "type": "string",
+                            "pattern": "^ten_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                            "minLength": 12,
+                            "maxLength": 132
+                          },
+                          "workspaceId": {
+                            "title": "Workspace identifier",
+                            "type": "string",
+                            "pattern": "^wsp_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                            "minLength": 12,
+                            "maxLength": 132
+                          },
+                          "aggregateType": {
+                            "minLength": 1,
+                            "maxLength": 128,
+                            "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$",
+                            "type": "string"
+                          },
+                          "aggregateId": {
+                            "title": "GAUDI identifier",
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                            "minLength": 10,
+                            "maxLength": 161
+                          },
+                          "aggregateRevision": {
+                            "minimum": 1,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                          },
+                          "occurredAt": {
+                            "title": "UTC timestamp",
+                            "type": "string",
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                            "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                          },
+                          "actorId": {
+                            "title": "Actor identifier",
+                            "type": "string",
+                            "pattern": "^act_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                            "minLength": 12,
+                            "maxLength": 132
+                          },
+                          "correlationId": {
+                            "title": "Correlation identifier",
+                            "type": "string",
+                            "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                            "minLength": 12,
+                            "maxLength": 132
+                          },
+                          "causationId": {
+                            "anyOf": [
+                              {
+                                "title": "GAUDI identifier",
+                                "type": "string",
+                                "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                                "minLength": 10,
+                                "maxLength": 161
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "payload": {
+                            "additionalProperties": true,
+                            "type": "object",
+                            "properties": {}
+                          }
+                        }
+                      }
+                    },
+                    "policySnapshots": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "approvals": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "causationChain": {
+                      "type": "array",
+                      "items": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": ["seedId", "nodes", "complete"],
+                        "properties": {
+                          "seedId": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "nodes": {
+                            "type": "array",
+                            "items": {
+                              "additionalProperties": false,
+                              "type": "object",
+                              "required": [
+                                "id",
+                                "kind",
+                                "recordType",
+                                "aggregateType",
+                                "aggregateId",
+                                "aggregateRevision",
+                                "occurredAt",
+                                "correlationId",
+                                "causationId"
+                              ],
+                              "properties": {
+                                "id": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "kind": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": ["command_receipt"]
+                                    },
+                                    {
+                                      "type": "string",
+                                      "enum": ["event"]
+                                    }
+                                  ]
+                                },
+                                "recordType": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "aggregateType": {
+                                  "anyOf": [
+                                    {
+                                      "minLength": 1,
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "aggregateId": {
+                                  "anyOf": [
+                                    {
+                                      "title": "GAUDI identifier",
+                                      "type": "string",
+                                      "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                                      "minLength": 10,
+                                      "maxLength": 161
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "aggregateRevision": {
+                                  "anyOf": [
+                                    {
+                                      "minimum": 1,
+                                      "type": "integer"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "occurredAt": {
+                                  "title": "UTC timestamp",
+                                  "type": "string",
+                                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                                  "description": "Canonical UTC ISO 8601 instant with millisecond precision."
+                                },
+                                "correlationId": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "causationId": {
+                                  "anyOf": [
+                                    {
+                                      "title": "GAUDI identifier",
+                                      "type": "string",
+                                      "pattern": "^[a-z][a-z0-9]{1,31}_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                                      "minLength": 10,
+                                      "maxLength": 161
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "complete": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "findings": {
+                      "type": "array",
+                      "items": {
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": ["code", "subjectId", "relatedId", "revision", "message"],
+                        "properties": {
+                          "code": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "subjectId": {
+                            "anyOf": [
+                              {
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "relatedId": {
+                            "anyOf": [
+                              {
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "revision": {
+                            "anyOf": [
+                              {
+                                "minimum": 1,
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "message": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Error envelope",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": ["code", "message", "retryable", "correlationId"],
+                  "properties": {
+                    "code": {
+                      "title": "GAUDI error code",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": ["VALIDATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHENTICATED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["UNAUTHORIZED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["NOT_FOUND"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["TENANT_SCOPE_VIOLATION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["STALE_REVISION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["IDEMPOTENCY_CONFLICT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["ILLEGAL_TRANSITION"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["MISSING_PREREQUISITE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["POLICY_BLOCKED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["APPROVAL_REQUIRED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CAPABILITY_UNAVAILABLE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["SOURCE_STALE"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONTEXT_INSUFFICIENT"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["DERIVATION_UNSUPPORTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["EVALUATION_FAILED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["RUN_INTERRUPTED"]
+                        },
+                        {
+                          "type": "string",
+                          "enum": ["CONFLICTED"]
+                        }
+                      ]
+                    },
+                    "message": {
+                      "minLength": 1,
+                      "maxLength": 1024,
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "correlationId": {
+                      "title": "Correlation identifier",
+                      "type": "string",
+                      "pattern": "^cor_[A-Za-z0-9][A-Za-z0-9-]{7,127}$",
+                      "minLength": 12,
+                      "maxLength": 132
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "commands",
+      "description": "Validated command dispatch and receipts"
+    },
+    {
+      "name": "workspaces",
+      "description": "Scoped workspace queries"
+    },
+    {
+      "name": "events",
+      "description": "Scoped immutable event queries"
+    },
+    {
+      "name": "audit",
+      "description": "Scoped deterministic aggregate history reconstruction"
+    }
+  ]
+}

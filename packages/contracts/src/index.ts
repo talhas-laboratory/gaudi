@@ -45,10 +45,19 @@ export {
   type EpistemicStatus,
 } from './schema/epistemic.js';
 export {
+  EvaluationDecisionSchema,
+  EvaluationResultSchema,
+  type EvaluationDecision,
+  type EvaluationResultContract,
+} from './schema/evaluation.js';
+export {
   CANONICALIZATION_VERSION,
+  hashCanonicalJson,
   SCHEMA_HASH_ALGORITHM,
+  serializeCanonicalJson,
   hashSchema,
   serializeSchema,
 } from './schema/serialization.js';
+export type { TSchema } from '@sinclair/typebox';
 export { CoreSchemas } from './schema/registry.js';
 export { UtcTimestampSchema, type UtcTimestamp } from './schema/timestamp.js';

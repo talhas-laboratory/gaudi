@@ -12,6 +12,7 @@ import {
   DeterminationSchema,
   EpistemicStatusSchema,
   ErrorEnvelopeSchema,
+  EvaluationResultSchema,
   GaudiIdSchema,
   RecordMetaSchema,
   UtcTimestampSchema,
@@ -67,6 +68,32 @@ test('rejects unknown fields and invalid enum values at contract boundaries', ()
       message: 'bad',
       retryable: false,
       correlationId: validIds.correlationId,
+    }),
+    false,
+  );
+  assert.equal(
+    Value.Check(EvaluationResultSchema, {
+      schemaVersion: 1,
+      decision: 'PASS',
+      ruleIds: ['workspace.active'],
+      reasons: ['workspace is active'],
+      evidenceRefs: [],
+      evaluatorVersion: 'seed-v1',
+      policySnapshotId: null,
+      evaluatedAt: timestamp,
+    }),
+    true,
+  );
+  assert.equal(
+    Value.Check(EvaluationResultSchema, {
+      schemaVersion: 1,
+      decision: 'PASS',
+      ruleIds: [],
+      reasons: ['workspace is active'],
+      evidenceRefs: [],
+      evaluatorVersion: 'seed-v1',
+      policySnapshotId: null,
+      evaluatedAt: timestamp,
     }),
     false,
   );

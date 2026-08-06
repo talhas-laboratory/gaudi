@@ -3,7 +3,7 @@ id: IMP-TRACEABILITY
 title: Architecture and Invariant Traceability Matrix
 status: canonical
 type: traceability
-updated: 2026-08-05
+updated: 2026-08-06
 ---
 
 # Architecture and invariant traceability matrix
@@ -39,6 +39,17 @@ This matrix prevents the implementation plan from drifting away from the canonic
 | BND-010 model cannot self-validate mapping | M3/M4 | M3-007, M4-003 | Separate evaluator/approval |
 | DEC-005 four linked graphs | M2/M3/M5 | M2-003, M3-002, M3-008, M5-005 | Separate world/station/derivation/control records |
 | DEC-006 relational canonical storage | M1 onward | M1-001, M1-002 | FK/revision/transaction tests |
+| IMP-CROSS-CONTRACTS artifact boundary | M2 | M2-001 | Scoped content-addressed bytes, hash verification, atomic publication, authorization-gated reads, and immutable metadata tests |
+| ARC-GOVERNANCE source authority/permissions and source staleness | M2 | M2-002 | Scoped source/artifact/revision tables, exact hash/reference checks, current-to-stale history, atomic recorded/stale events and outbox tests |
+| BND-006 scoped claims preserve disagreement and temporal applicability | M2 | M2-003, M2-004 | Typed entities/claims, exact provenance hashes, explicit temporal/applicability fields, immutable contradiction/dispute/supersession relations, authorized successor revisions, and tenant-scoped command tests |
+| IMP-API-EVENTS governed claim command boundary | M2 | M2-004 | Injected authorization, expected-revision checks, idempotent receipts, atomic claim/event/outbox publication, and visible successor relations |
+| DEC-017 tenant-scoped identity constraints | M1 | M1-002 | Composite-FK and scoped-repository tests |
+| DEC-018 bounded role/delegation evaluator | M1 | M1-005 | Default-deny, scope, expiry, and risk-ceiling tests |
+| DEC-019 bounded policy registry/snapshots | M1 | M1-007 | Deterministic precedence, tightening-only admission, exact authorized override, and immutable snapshot tests |
+| DEC-020 versioned composable kernel evaluators | M1/M4/M8 | M1-009, M4-007, M8-005 | Schema-valid results, deterministic composition, exact seed predicates, and visible conflicts |
+| DEC-021 persisted authorization policy reference | M1 | M1-011 | Exact snapshot loading, explicit missing/unbound findings, and no re-authorization during audit reconstruction |
+| ADR-0005 transactional events/outbox | M1 | M1-008, M1-012 | Atomic SQLite event/outbox/receipt rollback, lease recovery, deterministic retry, dedupe, and dead-letter tests |
+| ADR-0009 versioned composable evaluators | M1 | M1-009 | Result schema, conservative composition, provenance aggregation, and evaluator independence boundary |
 | DEC-009 Cursor-first slice | M0/M8 | M0-006, M8-009, M8-011 | End-to-end editor workflow |
 | DEC-011 repository/server acceptance | M8 | M8-006, M8-008 | Gate-owned GitHub status |
 | DEC-013 defer deep user model | M3 | M3-001, M3-011 | Only explicit corrections/preferences used |

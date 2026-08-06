@@ -1,0 +1,32 @@
+{
+  "name": "@gaudi/persistence-sqlite",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SQLite persistence adapter and explicit migration runner for GAUDI.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "migrate": "node dist/cli.js migrate",
+    "verify": "node dist/cli.js verify"
+  },
+  "dependencies": {
+    "@gaudi/contracts": "workspace:*",
+    "@gaudi/kernel": "workspace:*",
+    "@gaudi/workspace": "workspace:*",
+    "better-sqlite3": "13.0.3",
+    "kysely": "0.29.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0"
+  }
+}

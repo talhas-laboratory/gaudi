@@ -9,6 +9,11 @@ Architecture decision records explain implementation choices that constrain late
 | [0003](0003-kysely-explicit-migrations.md) | Kysely with explicit SQL migrations | Accepted |
 | [0004](0004-sqlite-first-postgres-target.md) | SQLite-first canonical persistence with PostgreSQL target | Accepted |
 | [0005](0005-command-event-outbox.md) | Revisioned command processing with transactional events and outbox | Accepted |
+| [0006](0006-tenant-scoped-identity-constraints.md) | Tenant-scoped identity and workspace constraints | Accepted |
+| [0007](0007-bounded-role-delegation-evaluator.md) | Bounded role and delegation evaluator | Accepted |
+| [0008](0008-bounded-policy-registry-and-snapshots.md) | Bounded policy registry and immutable snapshots | Accepted |
+| [0009](0009-versioned-composable-kernel-evaluators.md) | Versioned composable kernel evaluators | Accepted |
+| [0010](0010-auditable-command-policy-inputs.md) | Auditable command policy inputs | Accepted |
 
 ## Rules
 

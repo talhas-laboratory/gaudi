@@ -17,6 +17,20 @@ function sortValue(value: unknown): unknown {
   return value;
 }
 
+/** Serialize a JSON-compatible value with recursively sorted object keys. */
+export function serializeCanonicalJson(value: unknown): string {
+  const serialized = JSON.stringify(sortValue(value));
+  if (serialized === undefined) {
+    throw new TypeError('Canonical JSON values must be JSON-serializable');
+  }
+  return serialized;
+}
+
+/** Hash a JSON-compatible value using the repository canonicalization contract. */
+export function hashCanonicalJson(value: unknown): string {
+  return createHash(SCHEMA_HASH_ALGORITHM).update(serializeCanonicalJson(value)).digest('hex');
+}
+
 export function serializeSchema(schema: TSchema): string {
   return JSON.stringify(sortValue(schema));
 }

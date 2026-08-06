@@ -1,6 +1,6 @@
 schema_version: 1
 corpus_id: gaudi-context
-updated: 2026-08-05
+updated: 2026-08-06
 authority_order:
   - binding
   - accepted
@@ -90,6 +90,11 @@ accepted_decisions:
   - DEC-014
   - DEC-015
   - DEC-016
+  - DEC-017
+  - DEC-018
+  - DEC-019
+  - DEC-020
+  - DEC-021
 
 open_questions:
   milestone_0: [OQ-001, OQ-002, OQ-003, OQ-014]

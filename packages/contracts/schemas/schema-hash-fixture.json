@@ -16,6 +16,12 @@
       "hash": "d7469d0ae416739a18f46dbbb2523bdc8fbf50568a4be808f07195bd16d21424"
     },
     {
+      "name": "evaluation-result",
+      "filename": "evaluation-result.schema.json",
+      "id": "gaudi://contracts/evaluation/evaluation-result",
+      "hash": "989b396bc10a7f296302ae7b400032684254b6281fc068beb96796eb80bad001"
+    },
+    {
       "name": "event-envelope",
       "filename": "event-envelope.schema.json",
       "id": "gaudi://contracts/envelopes/event",

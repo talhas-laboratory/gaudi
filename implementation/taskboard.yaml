@@ -2,6 +2,9 @@ schema_version: 1
 project: gaudi
 execution_rule: one_task_per_worker_change
 status_values: [planned, ready, in_progress, blocked, review, done]
+context_ids: [CTX-INDEX, IMP-MANUAL-INDEX, IMP-EXECUTION-PROTOCOL, IMP-STACK, IMP-REPO-LAYOUT, IMP-CROSS-CONTRACTS, IMP-DATA-MODEL, IMP-API-EVENTS, IMP-QUALITY]
+task_packet_template: templates/task-packet.md
+handoff_packet_template: templates/handoff-packet.md
 
 milestones:
   - { id: M0, title: Repository foundation, spec: milestones/M0-foundation.md, depends_on: [] }
@@ -31,16 +34,16 @@ tasks:
   - { id: TASK-M1-005, milestone: M1, title: Role and delegation evaluator, depends_on: [TASK-M1-002, TASK-M1-003], status: planned }
   - { id: TASK-M1-006, milestone: M1, title: Approval service, depends_on: [TASK-M1-004, TASK-M1-005], status: planned }
   - { id: TASK-M1-007, milestone: M1, title: Policy registry and snapshots, depends_on: [TASK-M1-005], status: planned }
-  - { id: TASK-M1-008, milestone: M1, title: Domain events and outbox, depends_on: [TASK-M1-003, TASK-M1-004], status: planned }
-  - { id: TASK-M1-009, milestone: M1, title: Kernel evaluators, depends_on: [TASK-M1-006, TASK-M1-007], status: planned }
-  - { id: TASK-M1-010, milestone: M1, title: Kernel API and CLI, depends_on: [TASK-M1-008, TASK-M1-009], status: planned }
-  - { id: TASK-M1-011, milestone: M1, title: Audit reconstruction, depends_on: [TASK-M1-008, TASK-M1-010], status: planned }
-  - { id: TASK-M1-012, milestone: M1, title: Recovery and adversarial suite, depends_on: [TASK-M1-011], status: planned }
+  - { id: TASK-M1-008, milestone: M1, title: Domain events and outbox, depends_on: [TASK-M1-003, TASK-M1-004], status: done }
+  - { id: TASK-M1-009, milestone: M1, title: Kernel evaluators, depends_on: [TASK-M1-006, TASK-M1-007], status: done }
+  - { id: TASK-M1-010, milestone: M1, title: Kernel API and CLI, depends_on: [TASK-M1-008, TASK-M1-009], status: done }
+  - { id: TASK-M1-011, milestone: M1, title: Audit reconstruction, depends_on: [TASK-M1-008, TASK-M1-010], status: done }
+  - { id: TASK-M1-012, milestone: M1, title: Recovery and adversarial suite, depends_on: [TASK-M1-011], status: done }
 
-  - { id: TASK-M2-001, milestone: M2, title: Artifact store, depends_on: [TASK-M1-012], status: planned }
-  - { id: TASK-M2-002, milestone: M2, title: Source registry, depends_on: [TASK-M2-001], status: planned }
-  - { id: TASK-M2-003, milestone: M2, title: World model records, depends_on: [TASK-M2-002], status: planned }
-  - { id: TASK-M2-004, milestone: M2, title: Claim commands, depends_on: [TASK-M2-003], status: planned }
+  - { id: TASK-M2-001, milestone: M2, title: Artifact store, depends_on: [TASK-M1-012], status: done }
+  - { id: TASK-M2-002, milestone: M2, title: Source registry, depends_on: [TASK-M2-001], status: done }
+  - { id: TASK-M2-003, milestone: M2, title: World model records, depends_on: [TASK-M2-002], status: done }
+  - { id: TASK-M2-004, milestone: M2, title: Claim commands, depends_on: [TASK-M2-003], status: done }
   - { id: TASK-M2-005, milestone: M2, title: Git source adapter, depends_on: [TASK-M2-001, TASK-M2-002], status: planned }
   - { id: TASK-M2-006, milestone: M2, title: TypeScript repository indexer, depends_on: [TASK-M2-005], status: planned }
   - { id: TASK-M2-007, milestone: M2, title: Generic fallback indexer, depends_on: [TASK-M2-005], status: planned }

@@ -58,5 +58,8 @@ jobs:
       - name: Check fixture integrity
         run: pnpm fixture:check
 
+      - name: Check taskboard and implementation references
+        run: pnpm taskboard:check
+
       - name: Run unit and contract tests
         run: pnpm test

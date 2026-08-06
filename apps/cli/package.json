@@ -1,0 +1,22 @@
+{
+  "name": "@gaudi/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Provider-neutral operator CLI for the GAUDI kernel application port.",
+  "type": "module",
+  "bin": {
+    "gaudi": "dist/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean"
+  },
+  "dependencies": {
+    "@gaudi/contracts": "workspace:*",
+    "@gaudi/kernel": "workspace:*",
+    "@sinclair/typebox": "0.34.52"
+  }
+}

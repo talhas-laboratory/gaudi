@@ -7,6 +7,7 @@ import {
   EventEnvelopeSchema,
   RecordMetaSchema,
 } from './envelopes.js';
+import { EvaluationResultSchema } from './evaluation.js';
 
 const EmptyPayloadSchema = Type.Object({}, { additionalProperties: false });
 
@@ -15,4 +16,5 @@ export const CoreSchemas: Readonly<Record<string, TSchema>> = {
   'command-envelope': CommandEnvelopeSchema(EmptyPayloadSchema),
   'event-envelope': EventEnvelopeSchema(EmptyPayloadSchema),
   'error-envelope': ErrorEnvelopeSchema,
+  'evaluation-result': EvaluationResultSchema,
 };

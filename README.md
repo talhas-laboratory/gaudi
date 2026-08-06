@@ -25,6 +25,15 @@ Run the current aggregate quality gate with:
 pnpm verify
 ```
 
-Packages expose only their declared public entry points. Create application and domain packages only
-when their first behavior task requires them; the current `@gaudi/contracts` package is the minimal
-workspace compilation target for the next contract-seeding task.
+The first persistence slice is a file-backed SQLite adapter. Run its explicit migrations against the
+default local database (or provide `--database PATH`):
+
+```bash
+pnpm db:migrate
+pnpm db:verify
+```
+
+Migration format, rollback behavior, and the disposable integration fixture are documented in
+[`docs/operations/sqlite-migrations.md`](docs/operations/sqlite-migrations.md). Packages expose only
+their declared public entry points; domain tables are added by their owning milestone rather than
+hidden in the persistence adapter.

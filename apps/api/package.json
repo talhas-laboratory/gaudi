@@ -1,0 +1,28 @@
+{
+  "name": "@gaudi/api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Thin Fastify API surface for the GAUDI kernel application port.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "openapi:generate": "pnpm build && node dist/generate-openapi.js"
+  },
+  "dependencies": {
+    "@fastify/swagger": "9.8.1",
+    "@gaudi/contracts": "workspace:*",
+    "@gaudi/kernel": "workspace:*",
+    "@sinclair/typebox": "0.34.52",
+    "fastify": "5.11.2"
+  }
+}
